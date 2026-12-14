@@ -216,8 +216,7 @@ function fallbackCopy(c, done){
   document.body.removeChild(ta);
 }
 
-/* Аватар того, кто запустил приложение — вместо щита.
-   Данные берутся из снимка бота (un/fn), затем из Telegram. */
+/* Аватар запустившего вместо щита. Подпись под заголовком не меняется. */
 function setLetter(logo, name){
   var ch = String(name || "").trim().charAt(0).toUpperCase();
   logo.textContent = ch || "🛡️";
@@ -232,10 +231,6 @@ function setupAvatar(){
     var fn = (window.ME_FN || u.first_name || "").toString();
     var name = fn || un;
     if (!un && !u.photo_url) { if (name) setLetter(logo, name); return; }
-    if (name) {
-      var sub = document.getElementById("headSub");
-      if (sub) sub.textContent = "Запустил: " + name + (un ? " (@" + un + ")" : "");
-    }
     setLetter(logo, name);
     var urls = [];
     if (u.photo_url) urls.push(u.photo_url);
