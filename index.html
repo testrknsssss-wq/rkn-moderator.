@@ -2,521 +2,450 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04122b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Роскомнадзор — Mini App</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,Roboto,Arial,sans-serif;color:#eaf4ff;min-height:100vh;padding:16px 14px 104px;background:radial-gradient(900px 420px at 15% -10%,rgba(56,189,248,.28),transparent 60%),radial-gradient(700px 380px at 110% 10%,rgba(2,132,199,.22),transparent 55%),linear-gradient(180deg,#04122b 0%,#07204a 55%,#030b1d 100%)}
-main{max-width:760px;margin:0 auto}
-.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.logo{width:54px;height:54px;flex:0 0 auto;display:grid;place-items:center;font-size:27px;border-radius:16px;background:linear-gradient(145deg,#0369a1,#0ea5e9);border:1px solid rgba(125,211,252,.55);box-shadow:0 10px 24px rgba(2,132,199,.35);overflow:hidden;color:#fff;font-weight:800}
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
-h1{font-size:20px;line-height:1.15;color:#fff}
-.sub{color:#8fb8e8;font-size:13px;margin-top:3px;line-height:1.45}
-.banner{background:rgba(120,53,15,.32);border:1px solid #d97706;color:#fde68a;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:12px}
-input,textarea{width:100%;padding:12px;border-radius:13px;border:1px solid #1d4e89;background:#0b2450;color:#eaf4ff;font-size:15px;outline:none;font-family:inherit}
-input:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.16)}
-input::placeholder,textarea::placeholder{color:#6f9fd8}
-input:disabled,textarea:disabled{opacity:.45}
-textarea{resize:vertical;min-height:68px;line-height:1.45}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
-.chip{padding:7px 13px;border-radius:20px;background:#0d2b5c;color:#bcd9ff;font-size:13px;border:1px solid #1d4e89;cursor:pointer}
-.chip.on{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border-color:#38bdf8}
-.card{background:rgba(10,37,78,.86);border:1px solid rgba(56,189,248,.22);border-radius:16px;padding:13px;margin-bottom:9px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
-.cmd{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:#38bdf8;word-break:break-all;font-weight:700}
-.desc{font-size:13px;color:#8fb8e8;margin:4px 0 11px;line-height:1.45}
-button.act{width:100%;padding:11px;border:none;border-radius:11px;background:#0b2450;color:#dbeeff;border:1px solid #1d4e89;font-size:14px;font-weight:700;cursor:pointer}
-button.act:active{transform:scale(.985)}
-.empty{color:#8fb8e8;text-align:center;padding:30px 14px;line-height:1.6;font-size:14px;background:rgba(10,37,78,.55);border:1px dashed #1d4e89;border-radius:16px}
-.chatcard{cursor:pointer}.chatcard:active{background:#123a75}
-.ctitle{font-size:16px;font-weight:700;color:#fff;line-height:1.35;word-break:break-word}
-.cmeta{font-size:12.5px;color:#8fb8e8;margin-top:5px;line-height:1.55}
-.rank{display:inline-block;background:#0e3a6e;border:1px solid rgba(56,189,248,.55);color:#7dd3fc;border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-top:8px}
-.back{background:none;border:none;color:#38bdf8;font-size:15px;font-weight:700;cursor:pointer;padding:2px 0 12px}
-.sect{font-size:14px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7dd3fc;margin:22px 0 9px}
-.frow{display:flex;align-items:center;justify-content:space-between;background:rgba(10,37,78,.86);border:1px solid rgba(56,189,248,.2);border-radius:14px;padding:11px 13px;margin-bottom:8px}
-.fname{font-size:14.5px;color:#eaf4ff;font-weight:600}
-.fdesc{font-size:11.5px;color:#8fb8e8;margin-top:2px;line-height:1.4}
-.switch{position:relative;width:52px;height:30px;flex:0 0 auto;margin-left:12px}
-.switch input{display:none}
-.slider{position:absolute;inset:0;background:#123a75;border:1px solid #1d4e89;border-radius:30px;transition:.2s}
-.slider:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#8fb8e8;border-radius:50%;transition:.2s}
-.switch input:checked+.slider{background:#0284c7;border-color:#38bdf8}
-.switch input:checked+.slider:before{transform:translateX(22px);background:#fff}
-.switch input:disabled+.slider{opacity:.35}
-.seg{display:flex;gap:8px}
-.seg button{flex:1;padding:11px;border-radius:11px;border:1px solid #1d4e89;background:#0b2450;color:#bcd9ff;font-size:15px;font-weight:800;cursor:pointer}
-.seg button.on{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border-color:#38bdf8}
-.seg button:disabled{opacity:.4}
-.note{font-size:12.5px;color:#8fb8e8;line-height:1.55;margin-top:9px}
-.lock{background:rgba(120,53,15,.28);border:1px solid #d97706;color:#fde68a;border-radius:13px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:10px}
-.trigitem{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:rgba(10,37,78,.86);border:1px solid rgba(56,189,248,.2);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
-.tw{font-family:ui-monospace,Menlo,monospace;color:#38bdf8;font-weight:700;font-size:14px;word-break:break-all}
-.ta{color:#bcd9ff;font-size:13px;margin-top:3px;word-break:break-word;line-height:1.45}
-.del{background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;border-radius:10px;padding:8px 11px;font-size:14px;cursor:pointer;flex:0 0 auto}
-.del:disabled{opacity:.4}
-.lbl{font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px}
-button.save{width:100%;padding:14px;border:none;border-radius:13px;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px;color:#fff}
-button.save:active{transform:scale(.985)}
-button.save:disabled{opacity:.4;cursor:default}
-.save-filters{background:linear-gradient(180deg,#0ea5e9,#0369a1);box-shadow:0 10px 22px rgba(2,132,199,.35)}
-.save-trigger{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 10px 22px rgba(34,197,94,.28)}
-.toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:#0284c7;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;font-weight:700;display:none;z-index:30;max-width:92vw;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(3,13,32,.96);border-top:1px solid #1d4e89;z-index:20}
-.bottomnav button{flex:1;padding:14px 10px;border-radius:14px;border:1px solid #1d4e89;background:#0b2450;color:#8fb8e8;font-size:15px;font-weight:800;cursor:pointer}
-.bottomnav button.on{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border-color:#38bdf8}
-.hidden{display:none!important}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;padding:0 14px 96px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--tg-theme-bg-color,#17212b);
+    color:var(--tg-theme-text-color,#fff);
+  }
+  h3{margin:22px 0 10px;font-size:17px}
+  .hint{font-size:13px;opacity:.65;margin-top:6px}
+  .card{
+    background:var(--tg-theme-secondary-bg-color,#1f2a36);
+    border-radius:16px;padding:16px;margin-bottom:12px;
+  }
+  .profile-head{display:flex;align-items:center;gap:14px;margin:18px 0 14px}
+  .ava-wrap{position:relative;width:72px;height:72px;flex:0 0 72px}
+  .ava-letter{
+    position:absolute;inset:0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,#4a90d9,#7b5ea7);
+  }
+  .ava{position:absolute;inset:0;width:72px;height:72px;border-radius:50%;object-fit:cover;background:#2b3a4a}
+  .p-name{font-size:21px;font-weight:700;line-height:1.2;word-break:break-word}
+  .p-sub{font-size:14px;opacity:.7;margin-top:3px;word-break:break-all}
+  .plus-on{
+    background:linear-gradient(135deg,#ffb400,#ff7a00);color:#1c1200;
+    border-radius:14px;padding:14px;font-weight:700;font-size:16px;text-align:center;
+  }
+  .plus-on small{display:block;font-weight:500;font-size:13px;margin-top:4px;opacity:.85}
+  .btn{
+    width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;
+    background:var(--tg-theme-button-color,#4a90d9);color:var(--tg-theme-button-text-color,#fff);
+    cursor:pointer;margin-top:10px;
+  }
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn.buy{background:linear-gradient(135deg,#ffb400,#ff7a00);color:#1c1200}
+  .btn.send{background:#2fae5f;color:#fff}
+  .balance{font-size:17px;text-align:center}
+  .balance b{font-size:26px}
+  .quest{margin-bottom:14px}
+  .quest:last-child{margin-bottom:2px}
+  .quest-row{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+  .quest-row .done{color:#3ddc74;font-weight:700}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+  .bar i{display:block;height:100%;background:#4a90d9;border-radius:99px}
+  .bar i.full{background:#3ddc74}
+  input,select{
+    width:100%;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+    background:var(--tg-theme-bg-color,#17212b);color:var(--tg-theme-text-color,#fff);
+    font-size:16px;margin-top:8px;outline:none;
+  }
+  .cmd-item{
+    width:100%;text-align:left;border:0;cursor:pointer;border-radius:14px;
+    background:var(--tg-theme-secondary-bg-color,#1f2a36);color:inherit;
+    padding:13px 15px;margin-bottom:8px;font-size:15px;
+  }
+  .cmd-item b{color:var(--tg-theme-link-color,#6ab3f5)}
+  .cmd-item span{display:block;opacity:.65;font-size:13px;margin-top:3px}
+  .chat-title{font-size:18px;font-weight:700}
+  .chat-rank{font-size:13px;opacity:.7;margin:3px 0 10px}
+  .tog{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px}
+  .tog input{width:22px;height:22px;margin:0;accent-color:#4a90d9}
+  .tog.off{opacity:.65;pointer-events:none}
+  .trig{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:14px}
+  .trig:last-of-type{border-bottom:0}
+  .trig b{color:var(--tg-theme-link-color,#6ab3f5)}
+  .trig span{opacity:.75}
+  .del{
+    float:right;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;
+    background:#d94040;color:#fff;font-size:13px;font-weight:700;
+  }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;display:flex;
+    background:var(--tg-theme-secondary-bg-color,#1f2a36);
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .bottom-nav button{
+    flex:1;border:0;background:none;color:inherit;cursor:pointer;
+    padding:11px 4px 9px;font-size:12.5px;opacity:.65;
+  }
+  .bottom-nav button.active{opacity:1;color:var(--tg-theme-link-color,#6ab3f5);font-weight:700}
+  .bottom-nav .ic{font-size:21px;display:block;margin-bottom:2px}
+  .tab{display:none}
+  .tab.active{display:block}
+  #toast{
+    position:fixed;left:14px;right:14px;bottom:84px;z-index:9;display:none;
+    background:#2fae5f;color:#fff;border-radius:12px;padding:13px 15px;
+    font-size:14px;font-weight:600;text-align:center;
+  }
 </style>
 </head>
 <body>
-<main>
-  <header class="head">
-    <div class="logo" id="headLogo">🛡️</div>
-    <div>
-      <h1>Роскомнадзор</h1>
-      <div class="sub" id="headSub">Команды бота и управление чатами, где ты админ</div>
-    </div>
-  </header>
 
-  <div id="srcNote" class="banner hidden">
-    ⚠️ Приложение открыто не кнопкой после команды /миниапп. В этом режиме сохранение фильтров и триггеров может не сработать. Открой Mini App в личке с ботом новой кнопкой после /миниапп.
+<!-- ============ ПРОФИЛЬ ============ -->
+<section id="tab-profile" class="tab active">
+  <div class="profile-head">
+    <div class="ava-wrap">
+      <div class="ava-letter" id="avaLetter">?</div>
+      <img class="ava" id="ava" alt="" style="display:none" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <div class="p-name" id="pName">…</div>
+      <div class="p-sub" id="pSub"></div>
+    </div>
   </div>
 
-  <section id="tabCmds">
-    <input id="q" type="search" placeholder="🔎 Поиск команды..." oninput="renderCmds()">
-    <div class="chips" id="chips"></div>
-    <div id="cmdList"></div>
-  </section>
+  <div id="plusBox"></div>
 
-  <section id="tabMgmt" class="hidden">
-    <div id="chatListWrap">
-      <div class="sub" style="margin-bottom:10px">Выбери чат — откроются его фильтры и триггеры.</div>
-      <div id="chatList"></div>
-    </div>
-    <div id="chatDetail" class="hidden"></div>
-  </section>
-</main>
+  <button class="btn" id="farmBtn" onclick="collectFarm()">🚜 Собрать ферму</button>
+  <div class="hint" id="farmHint"></div>
 
-<div id="toast" class="toast"></div>
+  <h3>💰 Баланс</h3>
+  <div class="card balance"><b id="balVal">0</b> РКН токенов</div>
 
-<nav class="bottomnav">
-  <button id="navCmds" class="on" onclick="showTab('cmds')">📋 Команды</button>
-  <button id="navMgmt" onclick="showTab('mgmt')">⚙️ Управление <span id="mgmtCount"></span></button>
+  <h3>🎯 Квесты</h3>
+  <div class="card">
+    <div id="quests"><div class="hint">Квесты появятся, когда напишешь в чате с ботом.</div></div>
+    <div class="hint" id="questCtx"></div>
+  </div>
+
+  <h3>🎁 Перевод токенов</h3>
+  <div class="card">
+    <input id="giveTo" type="text" placeholder="Кому: @юзернейм или ID" autocomplete="off">
+    <input id="giveAmt" type="number" min="1" placeholder="Сколько РКН" autocomplete="off">
+    <button class="btn send" onclick="sendGive()">Отправить</button>
+    <div class="hint">Токены спишутся с твоего глобального баланса и сразу прилетят получателю.</div>
+  </div>
+</section>
+
+<!-- ============ КОМАНДЫ ============ -->
+<section id="tab-commands" class="tab">
+  <h3>📱 Команды бота</h3>
+  <input id="cmdSearch" type="text" placeholder="🔎 Поиск команды…" autocomplete="off">
+  <div style="height:12px"></div>
+  <div id="cmdList"></div>
+  <div class="hint">Команды модерации работают в группе, где бот — админ.</div>
+</section>
+
+<!-- ============ УПРАВЛЕНИЕ ============ -->
+<section id="tab-manage" class="tab">
+  <h3>⚙️ Управление чатами</h3>
+  <div id="chatList"><div class="card">Загружаю чаты…</div></div>
+</section>
+
+<div id="toast"></div>
+
+<nav class="bottom-nav">
+  <button id="nav-profile" class="active" onclick="switchTab('profile')"><span class="ic">👤</span>Профиль</button>
+  <button id="nav-commands" onclick="switchTab('commands')"><span class="ic">📱</span>Команды</button>
+  <button id="nav-manage" onclick="switchTab('manage')"><span class="ic">⚙️</span>Управление</button>
 </nav>
 
 <script>
-var WA = (window.Telegram && Telegram.WebApp) ? Telegram.WebApp : null;
-if (WA) {
-  try {
-    WA.ready(); WA.expand();
-    if (WA.setHeaderColor) WA.setHeaderColor("#04122b");
-    if (WA.setBackgroundColor) WA.setBackgroundColor("#04122b");
-  } catch(e) {}
-}
-
-var RANKS = ["участник","младший модератор","модератор","старший модератор","младший админ","старший админ","владелец","создатель"];
-var FKEYS = ["links","usernames","forwards","mat","caps","flood","long","greet","captcha","sysdel"];
-var FLABELS = {
-  links:["Ссылки","Удалять сообщения со ссылками"],
-  usernames:["Юзеры @","Удалять сообщения с @юзернеймами"],
-  forwards:["Пересылки","Удалять пересланные сообщения"],
-  mat:["Мат","Фильтр мата и транслита"],
-  caps:["Капс","Длинный текст заглавными буквами"],
-  flood:["Анти-флуд","Частые сообщения подряд"],
-  long:["Длинные","Сообщения длиннее лимита ниже"],
-  greet:["Приветствие","Приветствие новичкам"],
-  captcha:["Капча","Проверка новичка кнопкой"],
-  sysdel:["Системные","Удалять служебные события Telegram"]
-};
-var CATS = ["Все","Модерация","Экономика","Развлечения","Настройки","Прочее"];
-var DATA = [
-  ["Модерация","/бан","Забанить (реплай/@/ID) [+ 1м/1ч/1д]"],
-  ["Модерация","/разбан","Разбанить"],
-  ["Модерация","/кик","Кикнуть"],
-  ["Модерация","/мут 10м","Замутить (10м/1ч/1д)"],
-  ["Модерация","/размут","Снять мут"],
-  ["Модерация","/варн","Выдать варн (3 = бан по умолчанию)"],
-  ["Модерация","/варны","Список варнов"],
-  ["Модерация","/снятьварн","Снять один варн"],
-  ["Модерация","/банлист","Кто забанен"],
-  ["Модерация","/чистка 100","Удалить 1-1000 сообщений"],
-  ["Модерация","/закреп","Закрепить сообщение реплаем"],
-  ["Модерация","/откреп","Открепить реплаем или последнее"],
-  ["Модерация","/закрыть","Закрыть чат"],
-  ["Модерация","/открыть","Открыть чат"],
-  ["Модерация","/удалить","Удалить сообщение реплаем"],
-  ["Модерация","/репорт","Жалоба админам"],
-  ["Модерация","/созвать всех","Тегнуть всех участников"],
-  ["Модерация","/топ","Топ по сообщениям"],
-  ["Модерация","/ранг","Ранг пользователя"],
-  ["Модерация","/повысить 1-6","Выдать ранг"],
-  ["Модерация","/понизить","Понизить ранг"],
-  ["Модерация","+системные","Автоудаление системных сообщений вкл"],
-  ["Модерация","-системные","Автоудаление системных сообщений выкл"],
-  ["Экономика","/ферма","+20 РКН раз в 24 часа"],
-  ["Экономика","/бонус","Ежедневный бонус"],
-  ["Экономика","/квесты","Квесты за сообщения и активность"],
-  ["Экономика","/баланс","Сколько у тебя РКН"],
-  ["Экономика","/магазин","Иммунитет, 2x, слоты, сброс КД"],
-  ["Экономика","/инфо","Профиль: репа, баланс, сообщения"],
-  ["Экономика","/подарить 100","Передать РКН реплаем"],
-  ["Экономика","/промокод КОД","Активировать промокод"],
-  ["Экономика","/токены","Токены"],
-  ["Развлечения","/инфа 50%","Случайная вероятность"],
-  ["Развлечения","/розыгрыш 5м Приз","Розыгрыш с кнопкой участия"],
-  ["Развлечения","/крокодил","Угадать слово и получить РКН"],
-  ["Развлечения","/скажи текст","Бот повторит текст"],
-  ["Настройки","/правила","Показать правила чата"],
-  ["Настройки","+правила текст","Задать правила чата"],
-  ["Настройки","/приветствие","Своё приветствие с фото/видео"],
-  ["Настройки","+приветствие текст","Быстро задать приветствие"],
-  ["Настройки","/триггер слово текст","Автоответ на слово"],
-  ["Настройки","+триггер слово текст","Быстро добавить триггер"],
-  ["Настройки","-триггер слово","Удалить триггер"],
-  ["Настройки","/триггеры","Список триггеров"],
-  ["Настройки","/капча+","Расширенная капча"],
-  ["Настройки","/настройки","Фильтры: ссылки, @, мат, капс, флуд"],
-  ["Настройки","/язык","Сменить язык"],
-  ["Настройки","/подписка","РКН+ и дополнительные возможности"],
-  ["Прочее","/help","Полный список команд текстом"],
-  ["Прочее","/пинг","Проверка, что бот жив"],
-  ["Прочее","/старты","Кто запустил бота"],
-  ["Прочее","/чаты","Чаты бота"],
-  ["Прочее","/гстат","Статистика группы"],
-  ["Прочее","/миниапп","Открыть это приложение"]
-];
+var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+if (tg) { try { tg.ready(); tg.expand(); } catch(e) {} }
 
 function esc(s){
-  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
 }
-function toast(t){
-  var e = document.getElementById("toast");
-  e.textContent = t; e.style.display = "block";
-  if (window._toastTimer) clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(function(){ e.style.display = "none"; }, 1700);
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  setTimeout(function(){ t.style.display = "none"; }, 3500);
 }
-function haptic(){ if (WA) { try { WA.HapticFeedback.impactOccurred("light"); } catch(e) {} } }
-function sendData(s){
-  if (!WA) { toast("Открой приложение кнопкой после /миниапп"); return false; }
-  try { WA.sendData(s); return true; } catch(e) { toast("Не удалось отправить боту"); return false; }
-}
-function copyCmd(c){
-  var done = function(){ toast("Скопировано: " + c); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(c).then(done).catch(function(){ fallbackCopy(c, done); });
-  } else fallbackCopy(c, done);
-}
-function fallbackCopy(c, done){
-  var ta = document.createElement("textarea");
-  ta.value = c; ta.style.position = "fixed"; ta.style.opacity = "0";
-  document.body.appendChild(ta); ta.focus(); ta.select();
-  try { document.execCommand("copy"); done(); } catch(e) {}
-  document.body.removeChild(ta);
-}
-
-/* Аватар запустившего вместо щита. Подпись под заголовком не меняется. */
-function setLetter(logo, name){
-  var ch = String(name || "").trim().charAt(0).toUpperCase();
-  logo.textContent = ch || "🛡️";
-  logo.style.fontSize = ch ? "24px" : "";
-}
-function setupAvatar(){
+function sendData(str){
+  if (!tg) { toast("⚠️ Это работает только внутри Telegram."); return; }
   try {
-    var logo = document.getElementById("headLogo");
-    if (!logo || logo.dataset.done) return;
-    var u = (WA && WA.initDataUnsafe && WA.initDataUnsafe.user) ? WA.initDataUnsafe.user : {};
-    var un = (window.ME_UN || u.username || "").toString().replace(/^@/, "");
-    var fn = (window.ME_FN || u.first_name || "").toString();
-    var name = fn || un;
-    if (!un && !u.photo_url) { if (name) setLetter(logo, name); return; }
-    setLetter(logo, name);
-    var urls = [];
-    if (u.photo_url) urls.push(u.photo_url);
-    if (un) urls.push("https://t.me/i/userpic/320/" + encodeURIComponent(un) + ".jpg");
-    var i = 0;
-    function tryNext(){
-      if (i >= urls.length) return;
-      var img = document.createElement("img");
-      img.alt = "";
-      img.onload = function(){ logo.innerHTML = ""; logo.appendChild(img); logo.style.fontSize = ""; logo.dataset.done = "1"; };
-      img.onerror = function(){ i++; tryNext(); };
-      img.src = urls[i];
-    }
-    tryNext();
-  } catch(e) {}
-}
-setupAvatar();
-
-/* Данные от бота в адресе кнопки: ?d=...&src=kb */
-var CHATS = [];
-var HASDATA = false;
-function b64decode(s){
-  s = String(s).replace(/-/g,"+").replace(/_/g,"/");
-  while (s.length % 4) s += "=";
-  var bin = atob(s);
-  try {
-    var bytes = Uint8Array.from(bin, function(ch){ return ch.charCodeAt(0); });
-    return new TextDecoder("utf-8").decode(bytes);
-  } catch(e) { return bin; }
-}
-try {
-  var params = new URLSearchParams(window.location.search);
-  var src = params.get("src");
-  if (src && src !== "kb") document.getElementById("srcNote").classList.remove("hidden");
-  var d = params.get("d");
-  if (d) {
-    var txt = d;
-    if (txt.charAt(0) !== "{") txt = b64decode(txt);
-    var payload = JSON.parse(txt);
-    if (payload && payload.chats) { CHATS = payload.chats; HASDATA = true; if (payload.un) window.ME_UN = payload.un; if (payload.fn) window.ME_FN = payload.fn; setupAvatar(); }
+    tg.sendData(str);
+    toast("✅ Отправлено боту. Закрой приложение и открой снова — /миниапп.");
+    setTimeout(function(){ try { tg.close(); } catch(e) {} }, 1300);
+  } catch(e) {
+    toast("⚠️ Не удалось отправить: " + e.message);
   }
-} catch(e) { CHATS = []; HASDATA = false; }
-
-function showTab(tab){
-  var isCmds = tab === "cmds";
-  document.getElementById("tabCmds").classList.toggle("hidden", !isCmds);
-  document.getElementById("tabMgmt").classList.toggle("hidden", isCmds);
-  document.getElementById("navCmds").classList.toggle("on", isCmds);
-  document.getElementById("navMgmt").classList.toggle("on", !isCmds);
-  haptic(); window.scrollTo(0,0);
 }
 
-/* Вкладка «Команды»: только копирование */
-var cat = "Все";
-var chipsEl = document.getElementById("chips");
-CATS.forEach(function(c){
-  var b = document.createElement("button");
-  b.className = "chip" + (c === "Все" ? " on" : "");
-  b.textContent = c;
-  b.onclick = function(){
-    cat = c;
-    var all = chipsEl.querySelectorAll(".chip");
-    for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
-    b.classList.add("on");
-    renderCmds();
-  };
-  chipsEl.appendChild(b);
+/* ---------- данные из бота ---------- */
+function decodeData(raw){
+  if (!raw) return null;
+  try {
+    var s = raw.replace(/-/g,"+").replace(/_/g,"/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = Uint8Array.from(bin, function(c){ return c.charCodeAt(0); });
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  } catch(e) {
+    try { return JSON.parse(decodeURIComponent(raw)); } catch(e2) { return null; }
+  }
+}
+var qs = new URLSearchParams(location.search);
+var DATA = decodeData(qs.get("d")) || {};
+var tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
+var UID = String(DATA.uid || tgUser.id || "");
+var UN  = String(DATA.un || tgUser.username || "").replace(/^@/, "");
+var FN  = String(DATA.fn || tgUser.first_name || "");
+var PROF = (DATA.prof && typeof DATA.prof === "object") ? DATA.prof : {};
+var CHATS = Array.isArray(DATA.chats) ? DATA.chats : [];
+
+/* ---------- профиль ---------- */
+var farmLeft = parseInt(PROF.fl || 0, 10) || 0;
+var farmAmt  = parseInt(PROF.fa || 20, 10) || 20;
+
+function fmtLeft(sec){
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+  return h + "ч " + m + "м";
+}
+function renderFarmBtn(){
+  var b = document.getElementById("farmBtn");
+  if (farmLeft > 0) {
+    b.disabled = true;
+    b.textContent = "⏳ Ферма на кд: " + fmtLeft(farmLeft);
+  } else {
+    b.disabled = false;
+    b.textContent = "🚜 Собрать ферму +" + farmAmt + " РКН токенов";
+  }
+}
+function collectFarm(){
+  if (farmLeft > 0) return;
+  var fc = PROF.fc || UID;
+  sendData("FARM|" + fc);
+}
+setInterval(function(){
+  if (farmLeft > 0) { farmLeft--; renderFarmBtn(); }
+}, 1000);
+
+function renderProfile(){
+  var name = FN || (UN ? "@" + UN : UID || "Профиль");
+  document.getElementById("pName").textContent = name;
+  var sub = (UN ? "@" + UN + "  •  " : "") + (UID ? "ID: " + UID : "");
+  document.getElementById("pSub").textContent = sub;
+  document.getElementById("avaLetter").textContent = (name.replace(/^@/,"").charAt(0) || "?").toUpperCase();
+
+  var img = document.getElementById("ava");
+  var photo = tgUser.photo_url || (UN ? "https://t.me/i/userpic/320/" + UN + ".jpg" : "");
+  if (photo) { img.src = photo; img.style.display = "block"; }
+
+  /* РКН+ */
+  var now = Math.floor(Date.now() / 1000);
+  var pu = parseInt(PROF.pu || 0, 10) || 0;
+  var plusBox = document.getElementById("plusBox");
+  if (pu > now) {
+    var d = new Date(pu * 1000);
+    var days = Math.ceil((pu - now) / 86400);
+    plusBox.innerHTML = '<div class="plus-on">⭐ РКН+ активна' +
+      '<small>Действует до ' + d.toLocaleDateString("ru-RU") + " • осталось " + days + " дн.</small></div>";
+  } else {
+    plusBox.innerHTML = '<button class="btn buy" id="buyBtn">⭐ Подключить РКН+ за 100 звёзд</button>';
+    document.getElementById("buyBtn").onclick = function(){ sendData("BUYPLUS"); };
+  }
+
+  renderFarmBtn();
+  var fh = document.getElementById("farmHint");
+  if (PROF.ft) fh.textContent = "Ферма и квесты считаются в чате: " + PROF.ft;
+
+  document.getElementById("balVal").textContent = (parseInt(PROF.bal || 0, 10) || 0);
+
+  /* квесты */
+  var labels = ["20 сообщений (+10 РКН)", "80 сообщений (+30 РКН)", "Собрать ферму (+20 РКН)", "Ночной дозор — 5 ночью (+20 РКН)"];
+  var q = Array.isArray(PROF.q) ? PROF.q : [];
+  var html = "";
+  for (var i = 0; i < labels.length; i++) {
+    var item = q[i] || [0, [20,80,1,5][i], 0];
+    var cur = parseInt(item[0] || 0, 10) || 0;
+    var goal = parseInt(item[1] || 1, 10) || 1;
+    var done = !!item[2] || cur >= goal;
+    var pct = Math.min(100, Math.round(cur * 100 / goal));
+    html += '<div class="quest"><div class="quest-row"><span>' + esc(labels[i]) + '</span>' +
+      (done ? '<span class="done">✅ Выполнено</span>' : '<span>' + cur + "/" + goal + '</span>') +
+      '</div><div class="bar"><i class="' + (done ? "full" : "") + '" style="width:' + (done ? 100 : pct) + '%"></i></div></div>';
+  }
+  document.getElementById("quests").innerHTML = html;
+}
+
+function sendGive(){
+  var to = document.getElementById("giveTo").value.trim();
+  var amt = parseInt(document.getElementById("giveAmt").value, 10);
+  if (!to) { toast("⚠️ Укажи, кому отправить: @юзернейм или ID"); return; }
+  if (!amt || amt <= 0) { toast("⚠️ Укажи сумму цифрами"); return; }
+  sendData("GIVE|" + encodeURIComponent(to) + "|" + amt);
+}
+
+/* ---------- команды ---------- */
+var COMMANDS = [
+  ["/help","Все команды бота"],
+  ["/команды","Список команд"],
+  ["/баланс","Твой баланс РКН токенов"],
+  ["/ферма","Собрать ферму (+20 РКН, кд 24ч)"],
+  ["/бонус","Ежедневный бонус"],
+  ["/квесты","Сегодняшние квесты и прогресс"],
+  ["/магазин","Магазин за РКН токены"],
+  ["/info","Информация о чате"],
+  ["/топ","Топ активных участников"],
+  ["/правила","Правила чата"],
+  ["/триггеры","Список триггеров чата"],
+  ["/подписка","Подписка РКН+ за звёзды"],
+  ["/ранги","Система рангов"],
+  ["/язык","Язык сообщений бота"],
+  ["/банлист","Забаненные в чате"],
+  ["/варны","Твои варны в чате"],
+  ["/гстат","Статистика группы"],
+  ["/пинг","Проверка бота"],
+  ["/старты","Количество стартов"],
+  ["/настройки","Настройки модерации чата"],
+  ["/розыгрыш_список","Участники розыгрыша"],
+  ["/миниапп","Открыть это приложение"]
+];
+COMMANDS[7] = ["/инфо","Информация о чате"];
+
+function renderCommands(filter){
+  filter = (filter || "").trim().toLowerCase();
+  var html = "";
+  for (var i = 0; i < COMMANDS.length; i++) {
+    var c = COMMANDS[i][0], d = COMMANDS[i][1];
+    if (filter && c.toLowerCase().indexOf(filter) < 0 && d.toLowerCase().indexOf(filter) < 0) continue;
+    html += '<button class="cmd-item" data-cmd="' + esc(c) + '"><b>' + esc(c) + '</b><span>' + esc(d) + '</span></button>';
+  }
+  document.getElementById("cmdList").innerHTML =
+    html || '<div class="card">Ничего не нашлось.</div>';
+  var btns = document.querySelectorAll("#cmdList .cmd-item");
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].onclick = (function(cmd){ return function(){ sendData("CMD|" + cmd); }; })(btns[j].getAttribute("data-cmd"));
+  }
+}
+document.getElementById("cmdSearch").addEventListener("input", function(){
+  renderCommands(this.value);
 });
 
-function renderCmds(){
-  var qEl = document.getElementById("q");
-  var q = qEl ? qEl.value.trim().toLowerCase() : "";
-  var list = document.getElementById("cmdList");
-  list.innerHTML = "";
-  var n = 0;
-  DATA.forEach(function(dd){
-    if (cat !== "Все" && dd[0] !== cat) return;
-    if (q && (dd[0] + " " + dd[1] + " " + dd[2]).toLowerCase().indexOf(q) < 0) return;
-    n++;
-    var div = document.createElement("div");
-    div.className = "card";
-    div.innerHTML = `<div class="cmd">${esc(dd[1])}</div><div class="desc">${esc(dd[2])}</div><button class="act" type="button">📋 Копировать</button>`;
-    (function(cmd){
-      div.querySelector(".act").onclick = function(){ haptic(); copyCmd(cmd); };
-    })(dd[1]);
-    list.appendChild(div);
-  });
-  if (!n) list.innerHTML = '<div class="empty">Ничего не нашлось</div>';
-}
+/* ---------- управление ---------- */
+var KEYS = ["links","usernames","forwards","mat","caps","flood","long","greet","captcha","sysdel"];
+var KEY_LABELS = {
+  links:"Ссылки", usernames:"Юзернеймы", forwards:"Пересылки", mat:"Мат",
+  caps:"КАПС", flood:"Флуд", long:"Длинные сообщения", greet:"Приветствие",
+  captcha:"Капча", sysdel:"Удалять системные"
+};
+var RANKS = {7:"Создатель",6:"Владелец",5:"Админ",4:"Модератор"};
 
-/* Вкладка «Управление» */
-function rankInt(v){
-  var n = parseInt(v, 10);
-  if (isNaN(n)) n = 0;
-  if (n < 0) n = 0;
-  if (n > 7) n = 7;
-  return n;
-}
-function rankName(v){ return RANKS[rankInt(v)]; }
-function bits(c){ return (c && c.bits && String(c.bits).length === 10) ? String(c.bits) : "0000000000"; }
-function onCount(c){
-  var b = bits(c), n = 0;
-  for (var i = 0; i < 10; i++) if (b[i] === "1") n++;
-  return n;
-}
-
-function renderChats(){
-  var el = document.getElementById("chatList");
-  document.getElementById("mgmtCount").textContent = (HASDATA && CHATS.length) ? "(" + CHATS.length + ")" : "";
-  if (!HASDATA) {
-    el.innerHTML = '<div class="empty">📭 Данные о чатах не получены.<br>В личке с ботом выполни /миниапп и открой приложение именно появившейся кнопкой.</div>';
-    return;
-  }
+function renderManage(){
+  var box = document.getElementById("chatList");
   if (!CHATS.length) {
-    el.innerHTML = '<div class="empty">Доступных чатов нет.<br>Управление доступно администраторам с ранга младший админ и выше.</div>';
+    box.innerHTML = '<div class="card">Нет доступных чатов. Нужен ранг 4+ хотя бы в одном чате, где бот — админ.</div>';
     return;
   }
-  el.innerHTML = "";
-  CHATS.forEach(function(c, idx){
-    var div = document.createElement("div");
-    div.className = "card chatcard";
-    div.innerHTML = `<div class="ctitle">${esc(c.t || ("Чат " + c.i))}</div><div class="cmeta">🎛️ Фильтров включено: ${onCount(c)}/10 · ⚡ Триггеров: ${c.tc || 0}/${c.tm || 5} · Варнов до бана: ${c.warn || 3}</div><span class="rank">Твой ранг: ${esc(rankName(c.r))} (${rankInt(c.r)})</span>`;
-    div.onclick = function(){ openChat(idx); };
-    el.appendChild(div);
-  });
-}
+  var html = "";
+  for (var i = 0; i < CHATS.length; i++) {
+    var c = CHATS[i];
+    var bits = String(c.bits || "0000000000");
+    while (bits.length < 10) bits += "0";
+    var canFilters = !!c.cf;
+    html += '<div class="card"><div class="chat-title">' + esc(c.t || ("Чат " + c.i)) + '</div>' +
+      '<div class="chat-rank">Ранг: ' + esc(RANKS[c.r] || c.r) + ' • ID: ' + esc(c.i) + '</div>';
 
-var curWarn = 3;
+    for (var k = 0; k < KEYS.length; k++) {
+      var on = bits.charAt(k) === "1";
+      html += '<label class="tog' + (canFilters ? "" : " off") + '"><input type="checkbox" id="tg_' + i + '_' + KEYS[k] + '"' +
+        (on ? " checked" : "") + (canFilters ? "" : " disabled") + '> ' + esc(KEY_LABELS[KEYS[k]]) + '</label>';
+    }
+    if (!canFilters) html += '<div class="hint">Фильтры меняет владелец (ранг 6) и выше.</div>';
 
-function openChat(idx){
-  var c = CHATS[idx];
-  if (!c) return;
+    html += '<div class="row2">' +
+      '<select id="warn_' + i + '"' + (canFilters ? "" : " disabled") + '>' +
+        [2,3,5].map(function(v){ return '<option value="' + v + '"' + (Number(c.warn) === v ? " selected" : "") + '>Варнов: ' + v + '</option>'; }).join("") +
+      '</select>' +
+      '<input id="ll_' + i + '" type="number" min="100" max="4000" value="' + esc(c.ll || 800) + '"' + (canFilters ? "" : " disabled") + ' placeholder="Лимит длинных">' +
+      '</div>';
+    if (canFilters) html += '<button class="btn" data-save="' + i + '">💾 Сохранить фильтры</button>';
 
-  var rank = rankInt(c.r);
-  var tmin = parseInt(c.tmin, 10);
-  if (isNaN(tmin)) tmin = 4;
-  var canF = (c.cf != null) ? !!c.cf : (rank >= 6);
-  var canT = (c.ct != null) ? !!c.ct : (rank >= tmin);
-  var disF = canF ? "" : " disabled";
-  var disT = canT ? "" : " disabled";
+    html += '<h3 style="margin-bottom:4px">Триггеры: ' + esc(c.tc || 0) + "/" + esc(c.tm || 5) +
+      ' <span class="hint">(минимум ранг ' + esc(c.tmin != null ? c.tmin : 4) + ')</span></h3>';
+    var tgList = Array.isArray(c.tg) ? c.tg : [];
+    for (var t = 0; t < tgList.length; t++) {
+      html += '<div class="trig"><b>' + esc(tgList[t][0]) + '</b> — <span>' + esc(tgList[t][1]) + '</span>' +
+        (c.ct ? '<button class="del" data-delchat="' + i + '" data-delitem="' + t + '">Удалить</button>' : "") + '</div>';
+    }
+    if (c.ct) {
+      html += '<input id="tw_' + i + '" type="text" placeholder="Слово-триггер" autocomplete="off">' +
+              '<input id="ta_' + i + '" type="text" placeholder="Ответ бота" autocomplete="off">' +
+              '<button class="btn" data-add="' + i + '">➕ Добавить триггер</button>';
+    } else {
+      html += '<div class="hint">Триггеры доступны от ранга ' + esc(c.tmin != null ? c.tmin : 4) + '.</div>';
+    }
+    html += '</div>';
+  }
+  box.innerHTML = html;
 
-  curWarn = parseInt(c.warn, 10);
-  if ([2,3,5].indexOf(curWarn) < 0) curWarn = 3;
-
-  var ll = parseInt(c.ll, 10);
-  if (isNaN(ll)) ll = 800;
-  if (ll < 100) ll = 100;
-  if (ll > 4000) ll = 4000;
-
-  var lockF = canF ? "" : `<div class="lock">🔒 Менять фильтры можно с ранга «владелец» (6) и выше. Сейчас настройки доступны только для просмотра.</div>`;
-  var lockT = canT ? "" : `<div class="lock">🔒 Триггеры доступны с ранга ${tmin} и выше.</div>`;
-
-  var b = bits(c);
-  var sw = "";
-  FKEYS.forEach(function(k, i){
-    var on = b[i] === "1";
-    sw += `<div class="frow"><div><div class="fname">${FLABELS[k][0]}</div><div class="fdesc">${FLABELS[k][1]}</div></div><label class="switch"><input type="checkbox" id="f_${k}"${on ? " checked" : ""}${disF}><span class="slider"></span></label></div>`;
-  });
-
-  var wb = [2,3,5].map(function(w){
-    return `<button type="button" data-w="${w}"${curWarn === w ? ' class="on"' : ""}${disF}>${w}</button>`;
-  }).join("");
-
-  var tg = Array.isArray(c.tg) ? c.tg : [];
-  var trigHtml = "";
-  if (!tg.length) trigHtml = '<div class="note">В снимке триггеров нет. Ниже можно добавить новый текстовый триггер.</div>';
-  tg.forEach(function(pair, ti){
-    trigHtml += `<div class="trigitem" data-fill="${ti}" title="Нажми, чтобы подставить в поля ниже"><div><div class="tw">${esc(pair[0])}</div><div class="ta">→ ${esc(pair[1])}</div></div><button class="del" type="button" data-del="${ti}"${disT}>🗑</button></div>`;
-  });
-  if ((c.tc || 0) > tg.length) trigHtml += '<div class="note">Показаны не все триггеры: в кнопке приложения есть только первые из них. Полный список смотри командой /триггеры в чате.</div>';
-
-  document.getElementById("chatListWrap").classList.add("hidden");
-  var box = document.getElementById("chatDetail");
-  box.classList.remove("hidden");
-
-  box.innerHTML = `
-    <button class="back" id="backBtn" type="button">← К списку чатов</button>
-    <div class="ctitle" style="font-size:19px">${esc(c.t || ("Чат " + c.i))}</div>
-    <div class="cmeta">Твой ранг: ${rank} (${esc(RANKS[rank])}) · ID: ${esc(c.i)}</div>
-
-    <div class="sect">🎛️ Фильтры</div>
-    ${lockF}
-    ${sw}
-    <div class="lbl">Варнов до бана</div>
-    <div class="seg" id="warnSeg">${wb}</div>
-    <div class="lbl">Лимит длинных сообщений, символов</div>
-    <input id="longLimit" type="number" min="100" max="4000" step="50" value="${ll}"${disF}>
-    <button class="save save-filters" id="saveFilters" type="button"${disF}>💾 Сохранить фильтры</button>
-    <div class="note">После сохранения Telegram закроет приложение. Бот пришлёт подтверждение и свежую кнопку с обновлёнными данными.</div>
-
-    <div class="sect">⚡ Триггеры (${c.tc || 0}/${c.tm || 5})</div>
-    ${lockT}
-    ${trigHtml}
-    <div class="lbl">Слово</div>
-    <input id="trigWord" type="text" maxlength="100" placeholder="Например: правила"${disT}>
-    <div class="lbl">Ответ на это слово</div>
-    <textarea id="trigAnswer" maxlength="600" placeholder="Текст ответа бота"${disT}></textarea>
-    <button class="save save-trigger" id="saveTrig" type="button"${disT}>💾 Сохранить</button>
-    <div class="note">Если триггер с таким словом уже есть, ответ обновится. Нажатие на существующий текстовый триггер подставит его слово и ответ в поля.</div>`;
-  window.scrollTo(0,0);
-  haptic();
-
-  document.getElementById("backBtn").onclick = function(){
-    box.classList.add("hidden");
-    document.getElementById("chatListWrap").classList.remove("hidden");
-    window.scrollTo(0,0);
-  };
-
-  var seg = document.getElementById("warnSeg");
-  if (seg) {
-    seg.querySelectorAll("button").forEach(function(btn){
-      btn.onclick = function(){
-        curWarn = parseInt(btn.getAttribute("data-w"), 10);
-        seg.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
-        btn.classList.add("on");
-        haptic();
+  var saves = box.querySelectorAll("[data-save]");
+  for (var s = 0; s < saves.length; s++) {
+    saves[s].onclick = (function(idx){
+      return function(){
+        var c = CHATS[idx], pairs = [];
+        for (var k = 0; k < KEYS.length; k++) {
+          var el = document.getElementById("tg_" + idx + "_" + KEYS[k]);
+          pairs.push(KEYS[k] + "=" + (el && el.checked ? "1" : "0"));
+        }
+        pairs.push("warn=" + document.getElementById("warn_" + idx).value);
+        pairs.push("long_limit=" + document.getElementById("ll_" + idx).value);
+        sendData("SETALL|" + c.i + "|" + pairs.join(","));
       };
-    });
+    })(parseInt(saves[s].getAttribute("data-save"), 10));
   }
 
-  var saveFiltersBtn = document.getElementById("saveFilters");
-  if (saveFiltersBtn && canF) {
-    saveFiltersBtn.onclick = function(){
-      var pairs = [];
-      FKEYS.forEach(function(k){
-        var inp = document.getElementById("f_" + k);
-        pairs.push(k + "=" + (inp && inp.checked ? "1" : "0"));
-      });
-      pairs.push("warn=" + curWarn);
-      var llEl = document.getElementById("longLimit");
-      var v = llEl ? parseInt(llEl.value, 10) : 800;
-      if (isNaN(v)) v = 800;
-      if (v < 100) v = 100;
-      if (v > 4000) v = 4000;
-      pairs.push("long_limit=" + v);
-      toast("Сохраняю фильтры...");
-      sendData("SETALL|" + c.i + "|" + pairs.join(","));
-    };
+  var adds = box.querySelectorAll("[data-add]");
+  for (var a = 0; a < adds.length; a++) {
+    adds[a].onclick = (function(idx){
+      return function(){
+        var w = document.getElementById("tw_" + idx).value.trim();
+        var ans = document.getElementById("ta_" + idx).value.trim();
+        if (!w || !ans) { toast("⚠️ Заполни слово и ответ."); return; }
+        sendData("TRIGADD|" + CHATS[idx].i + "|" + encodeURIComponent(w) + "|" + encodeURIComponent(ans));
+      };
+    })(parseInt(adds[a].getAttribute("data-add"), 10));
   }
 
-  box.querySelectorAll("[data-fill]").forEach(function(item){
-    item.onclick = function(){
-      if (!canT) return;
-      var pair = tg[parseInt(item.getAttribute("data-fill"), 10)];
-      if (!pair) return;
-      var ansLow = String(pair[1] || "").toLowerCase();
-      if (ansLow.indexOf("мут ") === 0 || ansLow.indexOf("бан ") === 0 || ansLow === "варн" || ansLow === "кик") {
-        toast("Это не текстовый триггер");
-        return;
-      }
-      document.getElementById("trigWord").value = pair[0] || "";
-      document.getElementById("trigAnswer").value = pair[1] || "";
-      toast("Подставлено в поля ниже");
-      document.getElementById("trigAnswer").scrollIntoView({behavior:"smooth", block:"center"});
-    };
-  });
-
-  box.querySelectorAll("[data-del]").forEach(function(btn){
-    btn.onclick = function(ev){
-      if (ev) ev.stopPropagation();
-      var pair = tg[parseInt(btn.getAttribute("data-del"), 10)];
-      if (!pair) return;
-      toast("Удаляю триггер...");
-      sendData("TRIGDEL|" + c.i + "|" + encodeURIComponent(pair[0]));
-    };
-  });
-
-  var saveTrigBtn = document.getElementById("saveTrig");
-  if (saveTrigBtn && canT) {
-    saveTrigBtn.onclick = function(){
-      var wEl = document.getElementById("trigWord");
-      var aEl = document.getElementById("trigAnswer");
-      var w = wEl ? wEl.value.trim().toLowerCase() : "";
-      var a = aEl ? aEl.value.trim() : "";
-      if (!w) { toast("Впиши слово"); return; }
-      if (!a) { toast("Впиши ответ"); return; }
-      if (w.length > 100) { toast("Слово слишком длинное"); return; }
-      if (a.length > 600) { toast("Ответ слишком длинный"); return; }
-      toast("Сохраняю триггер...");
-      sendData("TRIGADD|" + c.i + "|" + encodeURIComponent(w) + "|" + encodeURIComponent(a));
-    };
+  var dels = box.querySelectorAll("[data-delchat]");
+  for (var d = 0; d < dels.length; d++) {
+    dels[d].onclick = (function(ci, ti){
+      return function(){
+        var c = CHATS[ci];
+        if (c.tg && c.tg[ti]) sendData("TRIGDEL|" + c.i + "|" + encodeURIComponent(c.tg[ti][0]));
+      };
+    })(parseInt(dels[d].getAttribute("data-delchat"), 10), parseInt(dels[d].getAttribute("data-delitem"), 10));
   }
 }
 
-renderCmds();
-renderChats();
+/* ---------- вкладки ---------- */
+function switchTab(name){
+  var tabs = ["profile","commands","manage"];
+  for (var i = 0; i < tabs.length; i++) {
+    document.getElementById("tab-" + tabs[i]).classList.toggle("active", tabs[i] === name);
+    document.getElementById("nav-" + tabs[i]).classList.toggle("active", tabs[i] === name);
+  }
+  try { tg.HapticFeedback.selectionChanged(); } catch(e) {}
+}
+
+/* ---------- старт ---------- */
+renderProfile();
+renderCommands("");
+renderManage();
 </script>
 </body>
 </html>
