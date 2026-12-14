@@ -78,6 +78,29 @@
     background:#d94040;color:#fff;font-size:13px;font-weight:700;
   }
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chat-select-btn{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;text-align:left;
+    background:var(--tg-theme-button-color,#4a90d9);color:var(--tg-theme-button-text-color,#fff);
+    cursor:pointer;
+  }
+  .chat-select-btn span:first-child{word-break:break-word}
+  .chev{display:inline-block;transition:transform .25s;flex:0 0 auto}
+  .chev.open{transform:rotate(180deg)}
+  .chat-list{
+    display:none;margin-top:8px;border-radius:14px;overflow:hidden;
+    background:var(--tg-theme-secondary-bg-color,#1f2a36);
+  }
+  .chat-list.open{display:block}
+  .chat-opt{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:13px 15px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .chat-opt:last-child{border-bottom:0}
+  .chat-opt:active{opacity:.7}
+  .chat-opt.sel{background:rgba(74,144,217,.20);font-weight:700}
+  .opt-t{font-size:15px;word-break:break-word}
+  .opt-check{color:#3ddc74;font-weight:700;flex:0 0 auto}
   .bottom-nav{
     position:fixed;left:0;right:0;bottom:0;display:flex;
     background:var(--tg-theme-secondary-bg-color,#1f2a36);
@@ -245,15 +268,19 @@ function renderProfile(){
   var photo = tgUser.photo_url || (UN ? "https://t.me/i/userpic/320/" + UN + ".jpg" : "");
   if (photo) { img.src = photo; img.style.display = "block"; }
 
-  /* РКН+ */
   var now = Math.floor(Date.now() / 1000);
   var pu = parseInt(PROF.pu || 0, 10) || 0;
   var plusBox = document.getElementById("plusBox");
   if (pu > now) {
-    var d = new Date(pu * 1000);
-    var days = Math.ceil((pu - now) / 86400);
-    plusBox.innerHTML = '<div class="plus-on">⭐ РКН+ активна' +
-      '<small>Действует до ' + d.toLocaleDateString("ru-RU") + " • осталось " + days + " дн.</small></div>";
+    if (pu > 4102444800) {
+      plusBox.innerHTML = '<div class="plus-on">⭐ РКН+ активна' +
+        '<small>Без срока окончания</small></div>';
+    } else {
+      var d = new Date(pu * 1000);
+      var days = Math.ceil((pu - now) / 86400);
+      plusBox.innerHTML = '<div class="plus-on">⭐ РКН+ активна' +
+        '<small>Действует до ' + d.toLocaleDateString("ru-RU") + " • осталось " + days + " дн.</small></div>";
+    }
   } else {
     plusBox.innerHTML = '<button class="btn buy" id="buyBtn">⭐ Подключить РКН+ за 100 звёзд</button>';
     document.getElementById("buyBtn").onclick = function(){ sendData("BUYPLUS"); };
@@ -265,7 +292,6 @@ function renderProfile(){
 
   document.getElementById("balVal").textContent = (parseInt(PROF.bal || 0, 10) || 0);
 
-  /* квесты */
   var labels = ["20 сообщений (+10 РКН)", "80 сообщений (+30 РКН)", "Собрать ферму (+20 РКН)", "Ночной дозор — 5 ночью (+20 РКН)"];
   var q = Array.isArray(PROF.q) ? PROF.q : [];
   var html = "";
@@ -299,7 +325,7 @@ var COMMANDS = [
   ["/бонус","Ежедневный бонус"],
   ["/квесты","Сегодняшние квесты и прогресс"],
   ["/магазин","Магазин за РКН токены"],
-  ["/info","Информация о чате"],
+  ["/инфо","Информация о чате"],
   ["/топ","Топ активных участников"],
   ["/правила","Правила чата"],
   ["/триггеры","Список триггеров чата"],
@@ -315,7 +341,6 @@ var COMMANDS = [
   ["/розыгрыш_список","Участники розыгрыша"],
   ["/миниапп","Открыть это приложение"]
 ];
-COMMANDS[7] = ["/инфо","Информация о чате"];
 
 function renderCommands(filter){
   filter = (filter || "").trim().toLowerCase();
@@ -336,7 +361,7 @@ document.getElementById("cmdSearch").addEventListener("input", function(){
   renderCommands(this.value);
 });
 
-/* ---------- управление ---------- */
+/* ---------- управление: выбор чата сверху ---------- */
 var KEYS = ["links","usernames","forwards","mat","caps","flood","long","greet","captcha","sysdel"];
 var KEY_LABELS = {
   links:"Ссылки", usernames:"Юзернеймы", forwards:"Пересылки", mat:"Мат",
@@ -345,66 +370,114 @@ var KEY_LABELS = {
 };
 var RANKS = {7:"Создатель",6:"Владелец",5:"Админ",4:"Модератор"};
 
+var selectedChat = 0;
+var manageOpen = false;
+
 function renderManage(){
   var box = document.getElementById("chatList");
   if (!CHATS.length) {
     box.innerHTML = '<div class="card">Нет доступных чатов. Нужен ранг 4+ хотя бы в одном чате, где бот — админ.</div>';
     return;
   }
+  if (selectedChat < 0 || selectedChat >= CHATS.length) selectedChat = 0;
+
+  var i = selectedChat;
+  var c = CHATS[i];
   var html = "";
-  for (var i = 0; i < CHATS.length; i++) {
-    var c = CHATS[i];
-    var bits = String(c.bits || "0000000000");
-    while (bits.length < 10) bits += "0";
-    var canFilters = !!c.cf;
-    html += '<div class="card"><div class="chat-title">' + esc(c.t || ("Чат " + c.i)) + '</div>' +
-      '<div class="chat-rank">Ранг: ' + esc(RANKS[c.r] || c.r) + ' • ID: ' + esc(c.i) + '</div>';
 
-    for (var k = 0; k < KEYS.length; k++) {
-      var on = bits.charAt(k) === "1";
-      html += '<label class="tog' + (canFilters ? "" : " off") + '"><input type="checkbox" id="tg_' + i + '_' + KEYS[k] + '"' +
-        (on ? " checked" : "") + (canFilters ? "" : " disabled") + '> ' + esc(KEY_LABELS[KEYS[k]]) + '</label>';
-    }
-    if (!canFilters) html += '<div class="hint">Фильтры меняет владелец (ранг 6) и выше.</div>';
+  /* кнопка сверху + выпадающий список вниз */
+  html += '<button class="chat-select-btn" id="chatSelectBtn" type="button">' +
+    '<span>' + esc(c.t || ("Чат " + c.i)) + '</span>' +
+    '<span class="chev' + (manageOpen ? " open" : "") + '">▼</span></button>';
 
-    html += '<div class="row2">' +
-      '<select id="warn_' + i + '"' + (canFilters ? "" : " disabled") + '>' +
-        [2,3,5].map(function(v){ return '<option value="' + v + '"' + (Number(c.warn) === v ? " selected" : "") + '>Варнов: ' + v + '</option>'; }).join("") +
-      '</select>' +
-      '<input id="ll_' + i + '" type="number" min="100" max="4000" value="' + esc(c.ll || 800) + '"' + (canFilters ? "" : " disabled") + ' placeholder="Лимит длинных">' +
+  html += '<div class="chat-list' + (manageOpen ? " open" : "") + '" id="chatListDrop">';
+  for (var oi = 0; oi < CHATS.length; oi++) {
+    var oc = CHATS[oi];
+    html += '<div class="chat-opt' + (oi === selectedChat ? " sel" : "") + '" data-chat="' + oi + '">' +
+      '<div><div class="opt-t">' + esc(oc.t || ("Чат " + oc.i)) + '</div>' +
+      '<div class="hint">Ранг: ' + esc(RANKS[oc.r] || oc.r) + ' • ID: ' + esc(oc.i) + '</div></div>' +
+      (oi === selectedChat ? '<span class="opt-check">✓</span>' : '') +
       '</div>';
-    if (canFilters) html += '<button class="btn" data-save="' + i + '">💾 Сохранить фильтры</button>';
-
-    html += '<h3 style="margin-bottom:4px">Триггеры: ' + esc(c.tc || 0) + "/" + esc(c.tm || 5) +
-      ' <span class="hint">(минимум ранг ' + esc(c.tmin != null ? c.tmin : 4) + ')</span></h3>';
-    var tgList = Array.isArray(c.tg) ? c.tg : [];
-    for (var t = 0; t < tgList.length; t++) {
-      html += '<div class="trig"><b>' + esc(tgList[t][0]) + '</b> — <span>' + esc(tgList[t][1]) + '</span>' +
-        (c.ct ? '<button class="del" data-delchat="' + i + '" data-delitem="' + t + '">Удалить</button>' : "") + '</div>';
-    }
-    if (c.ct) {
-      html += '<input id="tw_' + i + '" type="text" placeholder="Слово-триггер" autocomplete="off">' +
-              '<input id="ta_' + i + '" type="text" placeholder="Ответ бота" autocomplete="off">' +
-              '<button class="btn" data-add="' + i + '">➕ Добавить триггер</button>';
-    } else {
-      html += '<div class="hint">Триггеры доступны от ранга ' + esc(c.tmin != null ? c.tmin : 4) + '.</div>';
-    }
-    html += '</div>';
   }
+  html += '</div><div style="height:12px"></div>';
+
+  /* настройки только выбранного чата */
+  var bits = String(c.bits || "0000000000");
+  while (bits.length < 10) bits += "0";
+  var canFilters = !!c.cf;
+
+  html += '<div class="card"><div class="chat-rank" style="margin-top:0">Ранг: ' +
+    esc(RANKS[c.r] || c.r) + ' • ID: ' + esc(c.i) + '</div>';
+
+  for (var k = 0; k < KEYS.length; k++) {
+    var on = bits.charAt(k) === "1";
+    html += '<label class="tog' + (canFilters ? "" : " off") + '"><input type="checkbox" id="tg_' + i + '_' + KEYS[k] + '"' +
+      (on ? " checked" : "") + (canFilters ? "" : " disabled") + '> ' + esc(KEY_LABELS[KEYS[k]]) + '</label>';
+  }
+  if (!canFilters) html += '<div class="hint">Фильтры меняет владелец (ранг 6) и выше.</div>';
+
+  html += '<div class="row2">' +
+    '<select id="warn_' + i + '"' + (canFilters ? "" : " disabled") + '>' +
+      [2,3,5].map(function(v){ return '<option value="' + v + '"' + (Number(c.warn) === v ? " selected" : "") + '>Варнов: ' + v + '</option>'; }).join("") +
+    '</select>' +
+    '<input id="ll_' + i + '" type="number" min="100" max="4000" value="' + esc(c.ll || 800) + '"' + (canFilters ? "" : " disabled") + ' placeholder="Лимит длинных">' +
+    '</div>';
+  if (canFilters) html += '<button class="btn" data-save="' + i + '">💾 Сохранить фильтры</button>';
+
+  html += '<h3 style="margin-bottom:4px">Триггеры: ' + esc(c.tc || 0) + "/" + esc(c.tm || 5) +
+    ' <span class="hint">(минимум ранг ' + esc(c.tmin != null ? c.tmin : 4) + ')</span></h3>';
+  var tgList = Array.isArray(c.tg) ? c.tg : [];
+  for (var t = 0; t < tgList.length; t++) {
+    html += '<div class="trig"><b>' + esc(tgList[t][0]) + '</b> — <span>' + esc(tgList[t][1]) + '</span>' +
+      (c.ct ? '<button class="del" data-delchat="' + i + '" data-delitem="' + t + '">Удалить</button>' : "") + '</div>';
+  }
+  if (!tgList.length) html += '<div class="hint">Триггеров пока нет.</div>';
+  if (c.ct) {
+    html += '<input id="tw_' + i + '" type="text" placeholder="Слово-триггер" autocomplete="off">' +
+            '<input id="ta_' + i + '" type="text" placeholder="Ответ бота" autocomplete="off">' +
+            '<button class="btn" data-add="' + i + '">➕ Добавить триггер</button>';
+  } else {
+    html += '<div class="hint">Триггеры доступны от ранга ' + esc(c.tmin != null ? c.tmin : 4) + '.</div>';
+  }
+  html += '</div>';
+
   box.innerHTML = html;
+
+  var selBtn = document.getElementById("chatSelectBtn");
+  if (selBtn) {
+    selBtn.onclick = function(){
+      manageOpen = !manageOpen;
+      var list = document.getElementById("chatListDrop");
+      if (list) list.classList.toggle("open", manageOpen);
+      var ch = selBtn.querySelector(".chev");
+      if (ch) ch.classList.toggle("open", manageOpen);
+      try { tg.HapticFeedback.selectionChanged(); } catch(e) {}
+    };
+  }
+
+  var opts = box.querySelectorAll("[data-chat]");
+  for (var o = 0; o < opts.length; o++) {
+    opts[o].onclick = (function(idx){
+      return function(){
+        selectedChat = idx;
+        manageOpen = false;
+        renderManage();
+      };
+    })(parseInt(opts[o].getAttribute("data-chat"), 10));
+  }
 
   var saves = box.querySelectorAll("[data-save]");
   for (var s = 0; s < saves.length; s++) {
     saves[s].onclick = (function(idx){
       return function(){
-        var c = CHATS[idx], pairs = [];
-        for (var k = 0; k < KEYS.length; k++) {
-          var el = document.getElementById("tg_" + idx + "_" + KEYS[k]);
-          pairs.push(KEYS[k] + "=" + (el && el.checked ? "1" : "0"));
+        var cc = CHATS[idx], pairs = [];
+        for (var k2 = 0; k2 < KEYS.length; k2++) {
+          var el = document.getElementById("tg_" + idx + "_" + KEYS[k2]);
+          pairs.push(KEYS[k2] + "=" + (el && el.checked ? "1" : "0"));
         }
         pairs.push("warn=" + document.getElementById("warn_" + idx).value);
         pairs.push("long_limit=" + document.getElementById("ll_" + idx).value);
-        sendData("SETALL|" + c.i + "|" + pairs.join(","));
+        sendData("SETALL|" + cc.i + "|" + pairs.join(","));
       };
     })(parseInt(saves[s].getAttribute("data-save"), 10));
   }
@@ -425,8 +498,8 @@ function renderManage(){
   for (var d = 0; d < dels.length; d++) {
     dels[d].onclick = (function(ci, ti){
       return function(){
-        var c = CHATS[ci];
-        if (c.tg && c.tg[ti]) sendData("TRIGDEL|" + c.i + "|" + encodeURIComponent(c.tg[ti][0]));
+        var cc = CHATS[ci];
+        if (cc.tg && cc.tg[ti]) sendData("TRIGDEL|" + cc.i + "|" + encodeURIComponent(cc.tg[ti][0]));
       };
     })(parseInt(dels[d].getAttribute("data-delchat"), 10), parseInt(dels[d].getAttribute("data-delitem"), 10));
   }
