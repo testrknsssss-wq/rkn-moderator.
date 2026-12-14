@@ -16,7 +16,9 @@
   main{max-width:760px;margin:0 auto}
   .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
   .logo{width:54px;height:54px;flex:0 0 auto;display:grid;place-items:center;font-size:27px;border-radius:16px;
-    background:linear-gradient(145deg,#0369a1,#0ea5e9);border:1px solid rgba(125,211,252,.55);box-shadow:0 10px 24px rgba(2,132,199,.35)}
+    background:linear-gradient(145deg,#0369a1,#0ea5e9);border:1px solid rgba(125,211,252,.55);
+    box-shadow:0 10px 24px rgba(2,132,199,.35);overflow:hidden;color:#fff;font-weight:800}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
   h1{font-size:20px;line-height:1.15;color:#fff}
   .sub{color:#8fb8e8;font-size:13px;margin-top:3px;line-height:1.45}
   .banner{background:rgba(120,53,15,.32);border:1px solid #d97706;color:#fde68a;border-radius:14px;
@@ -94,7 +96,7 @@
 <body>
 <main>
   <header class="head">
-    <div class="logo">🛡️</div>
+    <div class="logo" id="headLogo">🛡️</div>
     <div>
       <h1>Роскомнадзор</h1>
       <div class="sub">Команды бота и управление чатами, где ты админ</div>
@@ -252,6 +254,36 @@ function fallbackCopy(c, done){
   document.body.removeChild(ta);
 }
 
+/* Аватар того, кто запустил приложение: вместо щита — фото профиля,
+   если фото нет — первая буква имени, если и имени нет — остаётся щит. */
+function setupAvatar(){
+  try {
+    var logo = document.getElementById("headLogo");
+    if (!logo) return;
+    var u = (WA && WA.initDataUnsafe && WA.initDataUnsafe.user) ? WA.initDataUnsafe.user : null;
+    if (!u) return;
+    if (u.photo_url) {
+      var img = document.createElement("img");
+      img.alt = "";
+      img.onload = function(){
+        logo.innerHTML = "";
+        logo.appendChild(img);
+        logo.style.fontSize = "";
+      };
+      img.onerror = function(){
+        if (u.first_name) {
+          logo.textContent = String(u.first_name).trim().charAt(0).toUpperCase();
+          logo.style.fontSize = "24px";
+        }
+      };
+      img.src = u.photo_url;
+    } else if (u.first_name) {
+      logo.textContent = String(u.first_name).trim().charAt(0).toUpperCase();
+      logo.style.fontSize = "24px";
+    }
+  } catch(e) {}
+}
+
 /* Данные, которые бот положил в адрес кнопки: ?d=...&src=kb */
 var CHATS = [];
 var HASDATA = false;
@@ -295,7 +327,7 @@ function showTab(tab){
   window.scrollTo(0,0);
 }
 
-/* Вкладка «Команды» */
+/* Вкладка «Команды»: только копирование, без запуска */
 var cat = "Все";
 var chipsEl = document.getElementById("chips");
 CATS.forEach(function(c){
@@ -427,7 +459,123 @@ function openChat(idx){
     '<input id="longLimit" type="number" min="100" max="4000" step="50" value="' + ll + '"' + disF + '>';
 
   html += '<button class="save save-filters" id="saveFilters" type="button"' + disF + '>💾 Сохранить фильтры</button>';
-  html += '<div class="note">After saving, Telegram will close the app. The bot will send confirmation and a fresh button with updated data.</div>';
+  html += '<div class="note">После сохранения Telegram закроет приложение. Бот пришлёт подтверждение и свежую кнопку с обновлёнными данными.</div>';
+
+  html += '<div class="sect">⚡ Триггеры (' + (c.tc || 0) + '/' + (c.tm || 5) + ')</div>';
+  if (!canT) html += '<div class="lock">🔒 Триггеры доступны с ранга ' + tmin + ' и выше.</div>';
+
+  var tg = c.tg || [];
+  if (!tg.length) {
+    html += '<div class="note">В снимке триггеров нет. Ниже можно добавить новый текстовый триггер.</div>';
+  }
+  tg.forEach(function(pair, ti){
+    html += '<div class="trigitem" data-fill="' + ti + '" title="Нажми, чтобы подставить в поля ниже">' +
+      '<div><div class="tw">' + esc(pair[0]) + '</div><div class="ta">→ ' + esc(pair[1]) + '</div></div>' +
+      '<button class="del" type="button" data-del="' + ti + '"' + disT + '>🗑</button></div>';
+  });
+  if ((c.tc || 0) > tg.length) {
+    html += '<div class="note">Показаны не все триггеры: в кнопке приложения есть только первые из них. Полный список смотри командой /триггеры в чате.</div>';
+  }
+
+  html += '<div class="lbl">Слово</div>' +
+    '<input id="trigWord" type="text" maxlength="100" placeholder="Например: правила"' + disT + '>';
+  html += '<div class="lbl">Ответ на это слово</div>' +
+    '<textarea id="trigAnswer" maxlength="600" placeholder="Текст ответа бота"' + disT + '></textarea>';
+  html += '<button class="save save-trigger" id="saveTrig" type="button"' + disT + '>💾 Сохранить</button>';
+  html += '<div class="note">Если триггер с таким словом уже есть, ответ обновится. Нажатие на существующий текстовый триггер подставит его слово и ответ в поля.</div>';
+
+  box.innerHTML = html;
+  window.scrollTo(0,0);
+  haptic();
+
+  document.getElementById("backBtn").onclick = function(){
+    box.classList.add("hidden");
+    document.getElementById("chatListWrap").classList.remove("hidden");
+    window.scrollTo(0,0);
+  };
+
+  var seg = document.getElementById("warnSeg");
+  if (seg) {
+    seg.querySelectorAll("button").forEach(function(btn){
+      btn.onclick = function(){
+        curWarn = parseInt(btn.getAttribute("data-w"), 10);
+        seg.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+        btn.classList.add("on");
+        haptic();
+      };
+    });
+  }
+
+  var saveFiltersBtn = document.getElementById("saveFilters");
+  if (saveFiltersBtn && canF) {
+    saveFiltersBtn.onclick = function(){
+      var pairs = [];
+      FKEYS.forEach(function(k){
+        var inp = document.getElementById("f_" + k);
+        pairs.push(k + "=" + (inp && inp.checked ? "1" : "0"));
+      });
+      pairs.push("warn=" + curWarn);
+      var llEl = document.getElementById("longLimit");
+      var v = llEl ? parseInt(llEl.value, 10) : 800;
+      if (isNaN(v)) v = 800;
+      if (v < 100) v = 100;
+      if (v > 4000) v = 4000;
+      pairs.push("long_limit=" + v);
+      toast("Сохраняю фильтры...");
+      sendData("SETALL|" + c.i + "|" + pairs.join(","));
+    };
+  }
+
+  box.querySelectorAll("[data-fill]").forEach(function(item){
+    item.onclick = function(){
+      if (!canT) return;
+      var pair = tg[parseInt(item.getAttribute("data-fill"), 10)];
+      if (!pair) return;
+      var ansLow = String(pair[1] || "").toLowerCase();
+      if (ansLow.indexOf("мут ") === 0 || ansLow.indexOf("бан ") === 0 || ansLow === "варн" || ansLow === "кик") {
+        toast("Это не текстовый триггер");
+        return;
+      }
+      document.getElementById("trigWord").value = pair[0] || "";
+      document.getElementById("trigAnswer").value = pair[1] || "";
+      toast("Подставлено в поля ниже");
+      document.getElementById("trigAnswer").scrollIntoView({behavior:"smooth", block:"center"});
+    };
+  });
+
+  box.querySelectorAll("[data-del]").forEach(function(btn){
+    btn.onclick = function(ev){
+      if (ev) ev.stopPropagation();
+      var pair = tg[parseInt(btn.getAttribute("data-del"), 10)];
+      if (!pair) return;
+      toast("Удаляю триггер...");
+      sendData("TRIGDEL|" + c.i + "|" + encodeURIComponent(pair[0]));
+    };
+  });
+
+  var saveTrigBtn = document.getElementById("saveTrig");
+  if (saveTrigBtn && canT) {
+    saveTrigBtn.onclick = function(){
+      var wEl = document.getElementById("trigWord");
+      var aEl = document.getElementById("trigAnswer");
+      var w = wEl ? wEl.value.trim().toLowerCase() : "";
+      var a = aEl ? aEl.value.trim() : "";
+      if (!w) { toast("Впиши слово"); return; }
+      if (!a) { toast("Впиши ответ"); return; }
+      if (w.length > 100) { toast("Слово слишком длинное"); return; }
+      if (a.length > 600) { toast("Ответ слишком длинный"); return; }
+      toast("Сохраняю триггер...");
+      sendData("TRIGADD|" + c.i + "|" + encodeURIComponent(w) + "|" + encodeURIComponent(a));
+    };
+  }
+}
+
+setupAvatar();
+renderCmds();
+renderChats();
+</script>
+</body>
+</html>gram will close the app. The bot will send confirmation and a fresh button with updated data.</div>';
 
   html += '<div class="sect">⚡ Триггеры (' + (c.tc || 0) + '/' + (c.tm || 5) + ')</div>';
   if (!canT) html += '<div class="lock">🔒 Триггеры доступны с ранга ' + tmin + ' и выше.</div>';
