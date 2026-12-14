@@ -3,42 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04122b">
 <title>Роскомнадзор — Mini App</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,Roboto,Arial,sans-serif;color:#eaf4ff;min-height:100vh;padding:14px 14px 96px;
-    background:linear-gradient(180deg,#071832 0%,#0a2148 55%,#06142b 100%)}
-  h1{font-size:20px;margin-bottom:2px}
-  .sub{color:#8fb8e8;font-size:13px;margin-bottom:12px;line-height:1.45}
-  .banner{display:none;background:#3b2f04;border:1px solid #a16207;color:#fde68a;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;line-height:1.45}
-  input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #1d4e89;background:#0b2450;color:#eaf4ff;font-size:15px;outline:none}
-  input:focus,textarea:focus{border-color:#38bdf8}
+  body{font-family:-apple-system,Roboto,Arial,sans-serif;color:#eaf4ff;min-height:100vh;padding:16px 14px 104px;
+    background:
+      radial-gradient(900px 420px at 15% -10%, rgba(56,189,248,.28), transparent 60%),
+      radial-gradient(700px 380px at 110% 10%, rgba(2,132,199,.22), transparent 55%),
+      linear-gradient(180deg,#04122b 0%,#07204a 55%,#030b1d 100%)}
+  main{max-width:760px;margin:0 auto}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .logo{width:54px;height:54px;flex:0 0 auto;display:grid;place-items:center;font-size:27px;border-radius:16px;
+    background:linear-gradient(145deg,#0369a1,#0ea5e9);border:1px solid rgba(125,211,252,.55);box-shadow:0 10px 24px rgba(2,132,199,.35)}
+  h1{font-size:20px;line-height:1.15;color:#fff}
+  .sub{color:#8fb8e8;font-size:13px;margin-top:3px;line-height:1.45}
+  .banner{background:rgba(120,53,15,.32);border:1px solid #d97706;color:#fde68a;border-radius:14px;
+    padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:12px}
+  input,textarea{width:100%;padding:12px;border-radius:13px;border:1px solid #1d4e89;background:#0b2450;color:#eaf4ff;
+    font-size:15px;outline:none;font-family:inherit}
+  input:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.16)}
   input::placeholder,textarea::placeholder{color:#6f9fd8}
-  textarea{resize:vertical;min-height:64px}
+  input:disabled,textarea:disabled{opacity:.45}
+  textarea{resize:vertical;min-height:68px;line-height:1.45}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
   .chip{padding:7px 13px;border-radius:20px;background:#0d2b5c;color:#bcd9ff;font-size:13px;border:1px solid #1d4e89;cursor:pointer}
-  .chip.on{background:#0284c7;color:#fff;border-color:#38bdf8}
-  .card{background:rgba(13,43,92,.85);border:1px solid #1d4e89;border-radius:16px;padding:13px;margin-bottom:9px}
-  .cmd{font-family:monospace;font-size:15px;color:#38bdf8;word-break:break-all;font-weight:700}
-  .desc{font-size:13px;color:#8fb8e8;margin:3px 0 10px;line-height:1.4}
-  .row{display:flex;gap:8px}
-  button.act{flex:1;padding:11px;border:none;border-radius:11px;background:#0284c7;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
-  button.cp{background:#0b2450;color:#bcd9ff;border:1px solid #1d4e89}
-  button.green{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
-  button.green:active{opacity:.85}
-  .empty{color:#8fb8e8;text-align:center;padding:28px 12px;line-height:1.55;font-size:14px}
+  .chip.on{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border-color:#38bdf8}
+  .card{background:rgba(10,37,78,.86);border:1px solid rgba(56,189,248,.22);border-radius:16px;padding:13px;margin-bottom:9px;
+    box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:#38bdf8;word-break:break-all;font-weight:700}
+  .desc{font-size:13px;color:#8fb8e8;margin:4px 0 11px;line-height:1.45}
+  button.act{width:100%;padding:11px;border:none;border-radius:11px;background:#0b2450;color:#dbeeff;
+    border:1px solid #1d4e89;font-size:14px;font-weight:700;cursor:pointer}
+  button.act:active{transform:scale(.985)}
+  .empty{color:#8fb8e8;text-align:center;padding:30px 14px;line-height:1.6;font-size:14px;
+    background:rgba(10,37,78,.55);border:1px dashed #1d4e89;border-radius:16px}
   .chatcard{cursor:pointer}
   .chatcard:active{background:#123a75}
-  .ctitle{font-size:16px;font-weight:700;color:#fff;line-height:1.35}
-  .cmeta{font-size:12.5px;color:#8fb8e8;margin-top:4px;line-height:1.5}
-  .rank{display:inline-block;background:#0e3a6e;border:1px solid #38bdf8;color:#7dd3fc;border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:700;margin-top:7px}
-  .back{background:none;border:none;color:#38bdf8;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0 10px}
-  .sect{font-size:14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#7dd3fc;margin:20px 0 9px}
-  .frow{display:flex;align-items:center;justify-content:space-between;background:rgba(13,43,92,.85);border:1px solid #1d4e89;border-radius:14px;padding:11px 13px;margin-bottom:8px}
-  .fname{font-size:14.5px;color:#eaf4ff}
-  .fdesc{font-size:11.5px;color:#8fb8e8;margin-top:1px}
-  .switch{position:relative;width:52px;height:30px;flex:0 0 auto;margin-left:10px}
+  .ctitle{font-size:16px;font-weight:700;color:#fff;line-height:1.35;word-break:break-word}
+  .cmeta{font-size:12.5px;color:#8fb8e8;margin-top:5px;line-height:1.55}
+  .rank{display:inline-block;background:#0e3a6e;border:1px solid rgba(56,189,248,.55);color:#7dd3fc;
+    border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-top:8px}
+  .back{background:none;border:none;color:#38bdf8;font-size:15px;font-weight:700;cursor:pointer;padding:2px 0 12px}
+  .sect{font-size:14px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7dd3fc;margin:22px 0 9px}
+  .frow{display:flex;align-items:center;justify-content:space-between;background:rgba(10,37,78,.86);
+    border:1px solid rgba(56,189,248,.2);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+  .fname{font-size:14.5px;color:#eaf4ff;font-weight:600}
+  .fdesc{font-size:11.5px;color:#8fb8e8;margin-top:2px;line-height:1.4}
+  .switch{position:relative;width:52px;height:30px;flex:0 0 auto;margin-left:12px}
   .switch input{display:none}
   .slider{position:absolute;inset:0;background:#123a75;border:1px solid #1d4e89;border-radius:30px;transition:.2s}
   .slider:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#8fb8e8;border-radius:50%;transition:.2s}
@@ -46,52 +59,84 @@
   .switch input:checked + .slider:before{transform:translateX(22px);background:#fff}
   .switch input:disabled + .slider{opacity:.35}
   .seg{display:flex;gap:8px}
-  .seg button{flex:1;padding:10px;border-radius:11px;border:1px solid #1d4e89;background:#0b2450;color:#bcd9ff;font-size:15px;font-weight:700;cursor:pointer}
-  .seg button.on{background:#0284c7;color:#fff;border-color:#38bdf8}
-  .note{font-size:12.5px;color:#8fb8e8;line-height:1.5;margin-top:8px}
-  .lock{background:#3b2f04;border:1px solid #a16207;color:#fde68a;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin-bottom:10px}
-  .trigitem{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:rgba(13,43,92,.85);border:1px solid #1d4e89;border-radius:14px;padding:11px 13px;margin-bottom:8px}
-  .tw{font-family:monospace;color:#38bdf8;font-weight:700;font-size:14px;word-break:break-all}
-  .ta{color:#bcd9ff;font-size:13px;margin-top:2px;word-break:break-word;line-height:1.4}
-  .del{background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;border-radius:10px;padding:7px 11px;font-size:14px;cursor:pointer;flex:0 0 auto}
-  .lbl{font-size:12px;font-weight:700;color:#7dd3fc;text-transform:uppercase;letter-spacing:.4px;margin:14px 0 6px}
-  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0284c7;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;font-weight:600;display:none;z-index:30;max-width:92vw;text-align:center}
+  .seg button{flex:1;padding:11px;border-radius:11px;border:1px solid #1d4e89;background:#0b2450;color:#bcd9ff;
+    font-size:15px;font-weight:800;cursor:pointer}
+  .seg button.on{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border-color:#38bdf8}
+  .seg button:disabled{opacity:.4}
+  .note{font-size:12.5px;color:#8fb8e8;line-height:1.55;margin-top:9px}
+  .lock{background:rgba(120,53,15,.28);border:1px solid #d97706;color:#fde68a;border-radius:13px;
+    padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:10px}
+  .trigitem{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:rgba(10,37,78,.86);
+    border:1px solid rgba(56,189,248,.2);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
+  .tw{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#38bdf8;font-weight:700;font-size:14px;word-break:break-all}
+  .ta{color:#bcd9ff;font-size:13px;margin-top:3px;word-break:break-word;line-height:1.45}
+  .del{background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;border-radius:10px;padding:8px 11px;
+    font-size:14px;cursor:pointer;flex:0 0 auto}
+  .del:disabled{opacity:.4}
+  .lbl{font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px}
+  button.save{width:100%;padding:14px;border:none;border-radius:13px;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px;color:#fff}
+  button.save:active{transform:scale(.985)}
+  button.save:disabled{opacity:.4;cursor:default}
+  .save-filters{background:linear-gradient(180deg,#0ea5e9,#0369a1);box-shadow:0 10px 22px rgba(2,132,199,.35)}
+  .save-trigger{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 10px 22px rgba(34,197,94,.28)}
+  .toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:#0284c7;color:#fff;padding:10px 18px;
+    border-radius:22px;font-size:14px;font-weight:700;display:none;z-index:30;max-width:92vw;text-align:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.35)}
   .bottomnav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(4,16,38,.96);border-top:1px solid #1d4e89;backdrop-filter:blur(8px);z-index:20}
-  .bottomnav button{flex:1;padding:13px;border-radius:14px;border:1px solid #1d4e89;background:#0b2450;color:#8fb8e8;font-size:15px;font-weight:700;cursor:pointer}
-  .bottomnav button.on{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border-color:#38bdf8}
+    background:rgba(3,13,32,.96);border-top:1px solid #1d4e89;backdrop-filter:blur(10px);z-index:20}
+  .bottomnav button{flex:1;padding:14px 10px;border-radius:14px;border:1px solid #1d4e89;background:#0b2450;
+    color:#8fb8e8;font-size:15px;font-weight:800;cursor:pointer}
+  .bottomnav button.on{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border-color:#38bdf8;
+    box-shadow:0 8px 20px rgba(2,132,199,.35)}
   .hidden{display:none!important}
 </style>
 </head>
 <body>
-<h1>🛡️ Роскомнадзор</h1>
-<div class="sub">Команды и удалённое управление чатами бота.</div>
-<div class="banner" id="srcNote">⚠️ Страница открыта не кнопкой из команды /миниапп — сохранение фильтров и триггеров здесь не сработает. Открой приложение кнопкой в личке с ботом после команды /миниапп.</div>
+<main>
+  <header class="head">
+    <div class="logo">🛡️</div>
+    <div>
+      <h1>Роскомнадзор</h1>
+      <div class="sub">Команды бота и управление чатами, где ты админ</div>
+    </div>
+  </header>
 
-<div id="tabCmds">
-  <input id="q" type="search" placeholder="🔎 Поиск команды..." oninput="renderCmds()">
-  <div class="chips" id="chips"></div>
-  <div id="cmdList"></div>
-</div>
-
-<div id="tabMgmt" class="hidden">
-  <div id="chatListWrap">
-    <div class="sub" id="chatListSub">Выбери чат — откроются его фильтры и триггеры.</div>
-    <div id="chatList"></div>
+  <div id="srcNote" class="banner hidden">
+    ⚠️ Приложение открыто не кнопкой после команды /миниапп. В этом режиме сохранение фильтров и триггеров может не сработать. Открой Mini App в личке с ботом новой кнопкой после /миниапп.
   </div>
-  <div id="chatDetail" class="hidden"></div>
-</div>
 
-<div class="toast" id="toast"></div>
+  <section id="tabCmds">
+    <input id="q" type="search" placeholder="🔎 Поиск команды..." oninput="renderCmds()">
+    <div class="chips" id="chips"></div>
+    <div id="cmdList"></div>
+  </section>
 
-<div class="bottomnav">
+  <section id="tabMgmt" class="hidden">
+    <div id="chatListWrap">
+      <div class="sub" style="margin-bottom:10px">Выбери чат — откроются его фильтры и триггеры.</div>
+      <div id="chatList"></div>
+    </div>
+    <div id="chatDetail" class="hidden"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<nav class="bottomnav">
   <button id="navCmds" class="on" onclick="showTab('cmds')">📋 Команды</button>
   <button id="navMgmt" onclick="showTab('mgmt')">⚙️ Управление <span id="mgmtCount"></span></button>
-</div>
+</nav>
 
 <script>
 var WA = (window.Telegram && Telegram.WebApp) ? Telegram.WebApp : null;
-if (WA) { try { WA.ready(); WA.expand(); WA.setHeaderColor('#071832'); } catch(e){} }
+if (WA) {
+  try {
+    WA.ready();
+    WA.expand();
+    if (WA.setHeaderColor) WA.setHeaderColor('#04122b');
+    if (WA.setBackgroundColor) WA.setBackgroundColor('#04122b');
+  } catch(e) {}
+}
 
 var RANKS = ["участник","младший модератор","модератор","старший модератор","младший админ","старший админ","владелец","создатель"];
 var FKEYS = ["links","usernames","forwards","mat","caps","flood","long","greet","captcha","sysdel"];
@@ -100,7 +145,7 @@ var FLABELS = {
   usernames:["Юзеры @","Удалять сообщения с @юзернеймами"],
   forwards:["Пересылки","Удалять пересланные сообщения"],
   mat:["Мат","Фильтр мата и транслита"],
-  caps:["Капс","Длинный текст заглавными"],
+  caps:["Капс","Длинный текст заглавными буквами"],
   flood:["Анти-флуд","Частые сообщения подряд"],
   long:["Длинные","Сообщения длиннее лимита ниже"],
   greet:["Приветствие","Приветствие новичкам"],
@@ -109,232 +154,390 @@ var FLABELS = {
 };
 var CATS = ["Все","Модерация","Экономика","Развлечения","Настройки","Прочее"];
 var DATA = [
- ["Модерация","/бан","Забанить (реплай/@/ID) [+ 1м/1ч/1д]"],
- ["Модерация","/разбан","Разбанить"],
- ["Модерация","/кик","Кикнуть"],
- ["Модерация","/мут 10м","Замутить (10м/1ч/1д)"],
- ["Модерация","/размут","Снять мут"],
- ["Модерация","/варн","Выдать варн (3 = бан)"],
- ["Модерация","/варны","Список варнов"],
- ["Модерация","/снятьварн","Снять один варн"],
- ["Модерация","/банлист","Кто забанен"],
- ["Модерация","/чистка 100","Удалить 1-1000 сообщений"],
- ["Модерация","/закреп","Закрепить (реплаем)"],
- ["Модерация","/откреп","Открепить (реплаем или последнее)"],
- ["Модерация","/закрыть","Закрыть чат"],
- ["Модерация","/открыть","Открыть чат"],
- ["Модерация","/удалить","Удалить сообщение (реплаем)"],
- ["Модерация","/репорт","Жалоба админам"],
- ["Модерация","/созвать всех","Тегнуть всех"],
- ["Модерация","/топ","Топ по сообщениям (вся / дня / недели / месяца / года)"],
- ["Модерация","/ранг","Ранг пользователя"],
- ["Модерация","/повысить 1-6","Выдать ранг"],
- ["Модерация","/понизить","Понизить ранг"],
- ["Модерация","+системные","Вкл автоудаление системных сообщений"],
- ["Модерация","-системные","Выкл автоудаление системных сообщений"],
- ["Экономика","/ферма","+20 РКН раз в 24ч"],
- ["Экономика","/бонус","Ежедневный бонус (с РКН+)"],
- ["Экономика","/квесты","Квесты: 20/80 сообщ, ферма, ночь"],
- ["Экономика","/баланс","Сколько РКН"],
- ["Экономика","/магазин","Иммунитет, 2x, слоты, сброс КД"],
- ["Экономика","/инфо","Профиль: репа, баланс, сообщений"],
- ["Экономика","/подарить 100","Передать РКН (реплаем)"],
- ["Экономика","/промокод КОД","Активировать промокод"],
- ["Экономика","/токены","Токены"],
- ["Развлечения","/инфа 50%","Вероятность: X%"],
- ["Развлечения","/розыгрыш 5м Приз","Розыгрыш с кнопкой участия"],
- ["Развлечения","/крокодил","Угадать слово +25 РКН"],
- ["Развлечения","/скажи текст","Бот повторит текст"],
- ["Настройки","/правила","Показать правила чата"],
- ["Настройки","+правила текст","Задать правила"],
- ["Настройки","/приветствие","Своё приветствие с фото/видео"],
- ["Настройки","+приветствие текст","Быстро задать приветствие"],
- ["Настройки","/триггер слово текст","Автоответ на слово"],
- ["Настройки","+триггер слово текст","Быстро добавить триггер"],
- ["Настройки","-триггер слово","Удалить триггер"],
- ["Настройки","/триггеры","Список триггеров"],
- ["Настройки","/капча+","Расширенная капча (РКН+)"],
- ["Настройки","/настройки","Фильтры: ссылки/@/мат/капс/флуд"],
- ["Настройки","/язык","Сменить язык"],
- ["Настройки","/подписка","РКН+ за 100 ⭐ / 30 дней"],
- ["Прочее","/help","Полный список команд текстом"],
- ["Прочее","/пинг","Проверка, что бот жив"],
- ["Прочее","/старты","Кто стартовал бота"],
- ["Прочее","/чаты","Чаты бота"],
- ["Прочее","/гстат","Статистика группы"],
- ["Прочее","/миниапп","Открыть это приложение"]
+  ["Модерация","/бан","Забанить (реплай/@/ID) [+ 1м/1ч/1д]"],
+  ["Модерация","/разбан","Разбанить"],
+  ["Модерация","/кик","Кикнуть"],
+  ["Модерация","/мут 10м","Замутить (10м/1ч/1д)"],
+  ["Модерация","/размут","Снять мут"],
+  ["Модерация","/варн","Выдать варн (3 = бан по умолчанию)"],
+  ["Модерация","/варны","Список варнов"],
+  ["Модерация","/снятьварн","Снять один варн"],
+  ["Модерация","/банлист","Кто забанен"],
+  ["Модерация","/чистка 100","Удалить 1-1000 сообщений"],
+  ["Модерация","/закреп","Закрепить сообщение реплаем"],
+  ["Модерация","/откреп","Открепить реплаем или последнее"],
+  ["Модерация","/закрыть","Закрыть чат"],
+  ["Модерация","/открыть","Открыть чат"],
+  ["Модерация","/удалить","Удалить сообщение реплаем"],
+  ["Модерация","/репорт","Жалоба админам"],
+  ["Модерация","/созвать всех","Тегнуть всех участников"],
+  ["Модерация","/топ","Топ по сообщениям"],
+  ["Модерация","/ранг","Ранг пользователя"],
+  ["Модерация","/повысить 1-6","Выдать ранг"],
+  ["Модерация","/понизить","Понизить ранг"],
+  ["Модерация","+системные","Включить автоудаление системных сообщений"],
+  ["Модерация","-системные","Выключить автоудаление системных сообщений"],
+  ["Экономика","/ферма","+20 РКН раз в 24 часа"],
+  ["Экономика","/бонус","Ежедневный бонус"],
+  ["Экономика","/квесты","Квесты за сообщения и активность"],
+  ["Экономика","/баланс","Сколько у тебя РКН"],
+  ["Экономика","/магазин","Иммунитет, 2x, слоты, сброс КД"],
+  ["Экономика","/инфо","Профиль: репа, баланс, сообщения"],
+  ["Экономика","/подарить 100","Передать РКН реплаем"],
+  ["Экономика","/промокод КОД","Активировать промокод"],
+  ["Экономика","/токены","Токены"],
+  ["Развлечения","/инфа 50%","Случайная вероятность"],
+  ["Развлечения","/розыгрыш 5м Приз","Розыгрыш с кнопкой участия"],
+  ["Развлечения","/крокодил","Угадать слово и получить РКН"],
+  ["Развлечения","/скажи текст","Бот повторит текст"],
+  ["Настройки","/правила","Показать правила чата"],
+  ["Настройки","+правила текст","Задать правила чата"],
+  ["Настройки","/приветствие","Своё приветствие с фото/видео"],
+  ["Настройки","+приветствие текст","Быстро задать приветствие"],
+  ["Настройки","/триггер слово текст","Автоответ на слово"],
+  ["Настройки","+триггер слово текст","Быстро добавить триггер"],
+  ["Настройки","-триггер слово","Удалить триггер"],
+  ["Настройки","/триггеры","Список триггеров"],
+  ["Настройки","/капча+","Расширенная капча"],
+  ["Настройки","/настройки","Фильтры: ссылки, @, мат, капс, флуд"],
+  ["Настройки","/язык","Сменить язык"],
+  ["Настройки","/подписка","РКН+ и дополнительные возможности"],
+  ["Прочее","/help","Полный список команд текстом"],
+  ["Прочее","/пинг","Проверка, что бот жив"],
+  ["Прочее","/старты","Кто запустил бота"],
+  ["Прочее","/чаты","Чаты бота"],
+  ["Прочее","/гстат","Статистика группы"],
+  ["Прочее","/миниапп","Открыть это приложение"]
 ];
 
-function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function toast(t){ var e=document.getElementById("toast"); e.textContent=t; e.style.display="block"; setTimeout(function(){e.style.display="none";},1700); }
-function sendData(s){ if(WA){ try{ WA.sendData(s); return true; }catch(e){} } toast("Открой приложение кнопкой из /миниапп"); return false; }
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function toast(t){
+  var e = document.getElementById("toast");
+  e.textContent = t;
+  e.style.display = "block";
+  if (window._toastTimer) clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function(){ e.style.display = "none"; }, 1700);
+}
+function haptic(){
+  if (WA) { try { WA.HapticFeedback.impactOccurred("light"); } catch(e) {} }
+}
+function sendData(s){
+  if (!WA) { toast("Открой приложение кнопкой после /миниапп"); return false; }
+  try { WA.sendData(s); return true; }
+  catch(e) { toast("Не удалось отправить боту"); return false; }
+}
+function copyCmd(c){
+  var done = function(){ toast("Скопировано: " + c); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(c).then(done).catch(function(){ fallbackCopy(c, done); });
+  } else {
+    fallbackCopy(c, done);
+  }
+}
+function fallbackCopy(c, done){
+  var ta = document.createElement("textarea");
+  ta.value = c;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch(e) {}
+  document.body.removeChild(ta);
+}
 
-/* --- данные бота из адреса (?d=base64) --- */
-var CHATS = []; var HASDATA = false; var curWarn = 3; var curIdx = -1;
+/* Данные, которые бот положил в адрес кнопки: ?d=...&src=kb */
+var CHATS = [];
+var HASDATA = false;
 function b64decode(s){
-  s = s.replace(/-/g,"+").replace(/_/g,"/");
+  s = String(s).replace(/-/g,"+").replace(/_/g,"/");
   while (s.length % 4) s += "=";
   var bin = atob(s);
-  var bytes = new Uint8Array(bin.length);
-  for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
+  try {
+    var bytes = Uint8Array.from(bin, function(ch){ return ch.charCodeAt(0); });
+    return new TextDecoder("utf-8").decode(bytes);
+  } catch(e) {
+    return bin;
+  }
 }
 try {
-  var params = new URLSearchParams(location.search);
-  if (params.get("src") && params.get("src") !== "kb") document.getElementById("srcNote").style.display = "block";
+  var params = new URLSearchParams(window.location.search);
+  var src = params.get("src");
+  if (src && src !== "kb") document.getElementById("srcNote").classList.remove("hidden");
   var d = params.get("d");
   if (d) {
-    var payload = JSON.parse(b64decode(d));
-    if (payload && payload.chats) { CHATS = payload.chats; HASDATA = true; }
+    var txt = d;
+    if (txt.charAt(0) !== "{") txt = b64decode(txt);
+    var payload = JSON.parse(txt);
+    if (payload && payload.chats) {
+      CHATS = payload.chats;
+      HASDATA = true;
+    }
   }
-} catch(e) { CHATS = []; }
-
-function showTab(t){
-  document.getElementById("tabCmds").classList.toggle("hidden", t !== "cmds");
-  document.getElementById("tabMgmt").classList.toggle("hidden", t !== "mgmt");
-  document.getElementById("navCmds").classList.toggle("on", t === "cmds");
-  document.getElementById("navMgmt").classList.toggle("on", t === "mgmt");
-  if (WA) { try { WA.HapticFeedback.impactOccurred("light"); } catch(e){} }
+} catch(e) {
+  CHATS = [];
+  HASDATA = false;
 }
 
-/* --- вкладка Команды --- */
+function showTab(tab){
+  var isCmds = tab === "cmds";
+  document.getElementById("tabCmds").classList.toggle("hidden", !isCmds);
+  document.getElementById("tabMgmt").classList.toggle("hidden", isCmds);
+  document.getElementById("navCmds").classList.toggle("on", isCmds);
+  document.getElementById("navMgmt").classList.toggle("on", !isCmds);
+  haptic();
+  window.scrollTo(0,0);
+}
+
+/* Вкладка «Команды» */
 var cat = "Все";
 var chipsEl = document.getElementById("chips");
 CATS.forEach(function(c){
   var b = document.createElement("button");
-  b.className = "chip" + (c === "Все" ? " on" : ""); b.textContent = c;
-  b.onclick = function(){ cat = c; var all = chipsEl.querySelectorAll(".chip"); for (var i=0;i<all.length;i++) all[i].classList.remove("on"); b.classList.add("on"); renderCmds(); };
+  b.className = "chip" + (c === "Все" ? " on" : "");
+  b.textContent = c;
+  b.onclick = function(){
+    cat = c;
+    var all = chipsEl.querySelectorAll(".chip");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
+    b.classList.add("on");
+    renderCmds();
+  };
   chipsEl.appendChild(b);
 });
-function copyCmd(c){
-  var done = function(){ toast("Скопировано: " + c); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(done).catch(function(){ fallbackCopy(c, done); });
-  else fallbackCopy(c, done);
-}
-function fallbackCopy(c, done){
-  var ta = document.createElement("textarea"); ta.value = c; document.body.appendChild(ta);
-  ta.select(); try { document.execCommand("copy"); done(); } catch(e){} document.body.removeChild(ta);
-}
-function runCmd(c){ sendData("CMD|" + encodeURIComponent(c)); }
+
 function renderCmds(){
   var q = document.getElementById("q").value.trim().toLowerCase();
-  var list = document.getElementById("cmdList"); list.innerHTML = ""; var n = 0;
+  var list = document.getElementById("cmdList");
+  list.innerHTML = "";
+  var n = 0;
   DATA.forEach(function(dd){
     if (cat !== "Все" && dd[0] !== cat) return;
-    if (q && (dd[1] + " " + dd[2]).toLowerCase().indexOf(q) < 0) return;
+    if (q && (dd[0] + " " + dd[1] + " " + dd[2]).toLowerCase().indexOf(q) < 0) return;
     n++;
-    var div = document.createElement("div"); div.className = "card";
-    div.innerHTML = '<div class="cmd">' + esc(dd[1]) + '</div><div class="desc">' + esc(dd[2]) + '</div><div class="row"><button class="act cp">📋 Копировать</button><button class="act run">Запустить</button></div>';
-    div.querySelector(".cp").onclick = (function(cmd){ return function(){ copyCmd(cmd); }; })(dd[1]);
-    div.querySelector(".run").onclick = (function(cmd){ return function(){ runCmd(cmd); }; })(dd[1]);
+    var div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML =
+      '<div class="cmd">' + esc(dd[1]) + '</div>' +
+      '<div class="desc">' + esc(dd[2]) + '</div>' +
+      '<button class="act copy-btn" type="button">📋 Копировать</button>';
+    (function(cmd){
+      div.querySelector(".copy-btn").onclick = function(){
+        haptic();
+        copyCmd(cmd);
+      };
+    })(dd[1]);
     list.appendChild(div);
   });
   if (!n) list.innerHTML = '<div class="empty">Ничего не нашлось</div>';
 }
 
-/* --- вкладка Управление --- */
-function bits(c){ return (c && c.bits && c.bits.length === 10) ? c.bits : "0000000000"; }
-function onCount(c){ var b = bits(c), n = 0; for (var i=0;i<10;i++) if (b[i] === "1") n++; return n; }
+/* Вкладка «Управление» */
+function rankInt(v){
+  var n = parseInt(v, 10);
+  if (isNaN(n)) n = 0;
+  if (n < 0) n = 0;
+  if (n > 7) n = 7;
+  return n;
+}
+function rankName(v){ return RANKS[rankInt(v)]; }
+function bits(c){ return (c && c.bits && String(c.bits).length === 10) ? String(c.bits) : "0000000000"; }
+function onCount(c){
+  var b = bits(c), n = 0;
+  for (var i = 0; i < 10; i++) if (b[i] === "1") n++;
+  return n;
+}
 
 function renderChats(){
   var el = document.getElementById("chatList");
-  document.getElementById("mgmtCount").textContent = CHATS.length ? "(" + CHATS.length + ")" : "";
+  document.getElementById("mgmtCount").textContent = (HASDATA && CHATS.length) ? "(" + CHATS.length + ")" : "";
   if (!HASDATA) {
-    el.innerHTML = '<div class="empty">📭 Данные не получены.<br>Открой приложение кнопкой после команды <b>/миниапп</b> в личке с ботом — тогда здесь появятся твои чаты, фильтры и триггеры.</div>';
+    el.innerHTML = '<div class="empty">📭 Данные о чатах не получены.<br>В личке с ботом выполни /миниапп и открой приложение именно появившейся кнопкой.</div>';
     return;
   }
   if (!CHATS.length) {
-    el.innerHTML = '<div class="empty">Нет доступных чатов.<br>Ты должен быть в чате с рангом младший админ и выше.</div>';
+    el.innerHTML = '<div class="empty">Доступных чатов нет.<br>Управление доступно администраторам с ранга младший админ и выше.</div>';
     return;
   }
   el.innerHTML = "";
   CHATS.forEach(function(c, idx){
-    var div = document.createElement("div"); div.className = "card chatcard";
-    var rankName = RANKS[Math.max(0, Math.min(7, c.r || 0))];
-    div.innerHTML = '<div class="ctitle">' + esc(c.t || ("Чат " + c.i)) + '</div>' +
-      '<div class="cmeta">🎛️ Фильтров включено: ' + onCount(c) + '/10 · ⚡ Триггеров: ' + (c.tc || 0) + '/' + (c.tm || 5) + '</div>' +
-      '<span class="rank">Твой ранг: ' + esc(rankName) + ' (' + (c.r || 0) + ')</span>';
+    var div = document.createElement("div");
+    div.className = "card chatcard";
+    div.innerHTML =
+      '<div class="ctitle">' + esc(c.t || ("Чат " + c.i)) + '</div>' +
+      '<div class="cmeta">🎛️ Фильтров включено: ' + onCount(c) + '/10 &nbsp;·&nbsp; ⚡ Триггеров: ' + (c.tc || 0) + '/' + (c.tm || 5) + ' &nbsp;·&nbsp; Варнов до бана: ' + (c.warn || 3) + '</div>' +
+      '<span class="rank">Твой ранг: ' + esc(rankName(c.r)) + ' (' + rankInt(c.r) + ')</span>';
     div.onclick = function(){ openChat(idx); };
     el.appendChild(div);
   });
 }
 
+var curWarn = 3;
+
 function openChat(idx){
-  var c = CHATS[idx]; if (!c) return;
-  curIdx = idx; curWarn = c.warn || 3;
+  var c = CHATS[idx];
+  if (!c) return;
+
+  var rank = rankInt(c.r);
+  var tmin = parseInt(c.tmin, 10);
+  if (isNaN(tmin)) tmin = 4;
+  var canF = (c.cf != null) ? !!c.cf : (rank >= 6);
+  var canT = (c.ct != null) ? !!c.ct : (rank >= tmin);
+  var disF = canF ? "" : " disabled";
+  var disT = canT ? "" : " disabled";
+
+  curWarn = parseInt(c.warn, 10);
+  if ([2,3,5].indexOf(curWarn) < 0) curWarn = 3;
+
+  var ll = parseInt(c.ll, 10);
+  if (isNaN(ll)) ll = 800;
+  if (ll < 100) ll = 100;
+  if (ll > 4000) ll = 4000;
+
   document.getElementById("chatListWrap").classList.add("hidden");
-  var box = document.getElementById("chatDetail"); box.classList.remove("hidden");
-  var canF = !!c.cf; var canT = !!c.ct;
-  var html = '<button class="back" id="backBtn">← К чатам</button>';
+  var box = document.getElementById("chatDetail");
+  box.classList.remove("hidden");
+
+  var html = '<button class="back" id="backBtn" type="button">← К списку чатов</button>';
   html += '<div class="ctitle" style="font-size:19px">' + esc(c.t || ("Чат " + c.i)) + '</div>';
-  html += '<div class="cmeta">Твой ранг: ' + (c.r || 0) + ' (' + esc(RANKS[c.r || 0]) + ') · ID: ' + c.i + '</div>';
+  html += '<div class="cmeta">Твой ранг: ' + rank + ' (' + esc(RANKS[rank]) + ') &nbsp;·&nbsp; ID: ' + esc(c.i) + '</div>';
 
   html += '<div class="sect">🎛️ Фильтры</div>';
-  if (!canF) html += '<div class="lock">🔒 Менять фильтры можно с ранга «владелец» (6) и выше. Сейчас фильтры можно только смотреть.</div>';
+  if (!canF) html += '<div class="lock">🔒 Менять фильтры можно с ранга «владелец» (6) и выше. Сейчас настройки доступны только для просмотра.</div>';
+
   var b = bits(c);
   FKEYS.forEach(function(k, i){
     var on = b[i] === "1";
     html += '<div class="frow"><div><div class="fname">' + FLABELS[k][0] + '</div><div class="fdesc">' + FLABELS[k][1] + '</div></div>' +
-      '<label class="switch"><input type="checkbox" id="f_' + k + '"' + (on ? " checked" : "") + (!canF ? " disabled" : "") + '><span class="slider"></span></label></div>';
+      '<label class="switch"><input type="checkbox" id="f_' + k + '"' + (on ? " checked" : "") + disF + '><span class="slider"></span></label></div>';
   });
+
   html += '<div class="lbl">Варнов до бана</div><div class="seg" id="warnSeg">' +
-    [2,3,5].map(function(w){ return '<button data-w="' + w + '"' + (curWarn === w ? ' class="on"' : '') + (!canF ? ' disabled' : '') + '>' + w + '</button>'; }).join("") + '</div>';
-  html += '<div class="lbl">Лимит длинных сообщений (символов)</div><input id="longLimit" type="number" min="100" max="4000" value="' + (c.ll || 800) + '"' + (!canF ? " disabled" : "") + '>';
-  html += '<button class="green" id="saveFilters"' + (!canF ? " disabled" : "") + '>💾 Сохранить фильтры</button>';
-  html += '<div class="note">После сохранения приложение закроется, бот пришлёт подтверждение и свежую кнопку с обновлёнными данными.</div>';
+    [2,3,5].map(function(w){
+      return '<button type="button" data-w="' + w + '"' + (curWarn === w ? ' class="on"' : '') + disF + '>' + w + '</button>';
+    }).join("") + '</div>';
+
+  html += '<div class="lbl">Лимит длинных сообщений, символов</div>' +
+    '<input id="longLimit" type="number" min="100" max="4000" step="50" value="' + ll + '"' + disF + '>';
+
+  html += '<button class="save save-filters" id="saveFilters" type="button"' + disF + '>💾 Сохранить фильтры</button>';
+  html += '<div class="note">After saving, Telegram will close the app. The bot will send confirmation and a fresh button with updated data.</div>';
 
   html += '<div class="sect">⚡ Триггеры (' + (c.tc || 0) + '/' + (c.tm || 5) + ')</div>';
-  if (!canT) html += '<div class="lock">🔒 Триггеры доступны с ранга ' + (c.tmin || 4) + ' и выше.</div>';
+  if (!canT) html += '<div class="lock">🔒 Триггеры доступны с ранга ' + tmin + ' и выше.</div>';
+
   var tg = c.tg || [];
-  if (!tg.length) html += '<div class="note">Триггеров пока нет (или больше трёх — в снимке показаны первые).</div>';
+  if (!tg.length) {
+    html += '<div class="note">В снимке триггеров нет. Ниже можно добавить новый текстовый триггер.</div>';
+  }
   tg.forEach(function(pair, ti){
-    html += '<div class="trigitem"><div><div class="tw">' + esc(pair[0]) + '</div><div class="ta">→ ' + esc(pair[1]) + '</div></div>' +
-      '<button class="del" data-del="' + ti + '"' + (!canT ? " disabled" : "") + '>🗑</button></div>';
+    html += '<div class="trigitem" data-fill="' + ti + '" title="Нажми, чтобы подставить в поля ниже">' +
+      '<div><div class="tw">' + esc(pair[0]) + '</div><div class="ta">→ ' + esc(pair[1]) + '</div></div>' +
+      '<button class="del" type="button" data-del="' + ti + '"' + disT + '>🗑</button></div>';
   });
-  if ((c.tc || 0) > tg.length) html += '<div class="note">…и ещё ' + ((c.tc || 0) - tg.length) + ' (остальные — командой /триггеры в чате).</div>';
-  html += '<div class="lbl">Слово</div><input id="trigWord" maxlength="100" placeholder="например: правила" ' + (!canT ? "disabled" : "") + '>';
-  html += '<div class="lbl">Ответ на это слово</div><textarea id="trigAnswer" maxlength="600" placeholder="Текст ответа бота" ' + (!canT ? "disabled" : "") + '></textarea>';
-  html += '<button class="green" id="saveTrig"' + (!canT ? " disabled" : "") + '>💾 Сохранить</button>';
-  html += '<div class="note">Если слово уже есть — ответ обновится. Удаление действующего триггера-модура/бана/варна — командой -триггер в чате.</div>';
+  if ((c.tc || 0) > tg.length) {
+    html += '<div class="note">Показаны не все триггеры: в кнопке приложения есть только первые из них. Полный список смотри командой /триггеры в чате.</div>';
+  }
+
+  html += '<div class="lbl">Слово</div>' +
+    '<input id="trigWord" type="text" maxlength="100" placeholder="Например: правила"' + disT + '>';
+  html += '<div class="lbl">Ответ на это слово</div>' +
+    '<textarea id="trigAnswer" maxlength="600" placeholder="Текст ответа бота"' + disT + '></textarea>';
+  html += '<button class="save save-trigger" id="saveTrig" type="button"' + disT + '>💾 Сохранить</button>';
+  html += '<div class="note">Если триггер с таким словом уже есть, ответ обновится. Нажатие на существующий текстовый триггерabove подставит его слово и ответ в поля.</div>';
 
   box.innerHTML = html;
+  window.scrollTo(0,0);
+  haptic();
 
   document.getElementById("backBtn").onclick = function(){
     box.classList.add("hidden");
     document.getElementById("chatListWrap").classList.remove("hidden");
+    window.scrollTo(0,0);
   };
+
   var seg = document.getElementById("warnSeg");
   seg.querySelectorAll("button").forEach(function(btn){
     btn.onclick = function(){
       curWarn = parseInt(btn.getAttribute("data-w"), 10);
       seg.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
       btn.classList.add("on");
+      haptic();
     };
   });
-  var sf = document.getElementById("saveFilters");
-  if (sf && canF) sf.onclick = function(){
-    var pairs = [];
-    FKEYS.forEach(function(k){
-      var inp = document.getElementById("f_" + k);
-      pairs.push(k + "=" + (inp && inp.checked ? "1" : "0"));
-    });
-    pairs.push("warn=" + curWarn);
-    var ll = parseInt(document.getElementById("longLimit").value, 10);
-    if (isNaN(ll)) ll = 800;
-    if (ll < 100) ll = 100; if (ll > 4000) ll = 4000;
-    pairs.push("long_limit=" + ll);
-    sendData("SETALL|" + c.i + "|" + pairs.join(","));
-  };
+
+  var saveFiltersBtn = document.getElementById("saveFilters");
+  if (saveFiltersBtn && canF) {
+    saveFiltersBtn.onclick = function(){
+      var pairs = [];
+      FKEYS.forEach(function(k){
+        var inp = document.getElementById("f_" + k);
+        pairs.push(k + "=" + (inp && inp.checked ? "1" : "0"));
+      });
+      pairs.push("warn=" + curWarn);
+      var v = parseInt(document.getElementById("longLimit").value, 10);
+      if (isNaN(v)) v = 800;
+      if (v < 100) v = 100;
+      if (v > 4000) v = 4000;
+      pairs.push("long_limit=" + v);
+      toast("Сохраняю фильтры...");
+      sendData("SETALL|" + c.i + "|" + pairs.join(","));
+    };
+  }
+
+  box.querySelectorAll("[data-fill]").forEach(function(item){
+    item.onclick = function(){
+      if (!canT) return;
+      var pair = tg[parseInt(item.getAttribute("data-fill"), 10)];
+      if (!pair) return;
+      var ansLow = String(pair[1] || "").toLowerCase();
+      if (ansLow.indexOf("мут ") === 0 || ansLow.indexOf("бан ") === 0 || ansLow === "варн" || ansLow === "кик") {
+        toast("Это не текстовый триггер");
+        return;
+      }
+      document.getElementById("trigWord").value = pair[0] || "";
+      document.getElementById("trigAnswer").value = pair[1] || "";
+      toast("Подставлено в поля ниже");
+      document.getElementById("trigAnswer").scrollIntoView({behavior:"smooth", block:"center"});
+    };
+  });
+
   box.querySelectorAll("[data-del]").forEach(function(btn){
-    btn.onclick = function(){
+    btn.onclick = function(ev){
+      if (ev) ev.stopPropagation();
       var pair = tg[parseInt(btn.getAttribute("data-del"), 10)];
       if (!pair) return;
+      toast("Удаляю триггер...");
       sendData("TRIGDEL|" + c.i + "|" + encodeURIComponent(pair[0]));
     };
   });
-  var st = document.getElementById("saveTrig");
-  if (st && canT) st.onclick = function(){
-    var w = document.getElementById("trigWord").value.trim().toLowerCase();
+
+  var saveTrigBtn = document.getElementById("saveTrig");
+  if (saveTrigBtn && canT) {
+    saveTrigBtn.onclick = function(){
+      var w = document.getElementById("trigWord").value.trim().toLowerCase();
+      var a = document.getElementById("trigAnswer").value.trim();
+      if (!w) { toast("Впиши слово"); return; }
+      if (!a) { toast("Впиши ответ"); return; }
+      if (w.length > 100) { toast("Слово слишком длинное"); return; }
+      if (a.length > 600) { toast("Ответ слишком длинный"); return; }
+      toast("Сохраняю триггер...");
+      sendData("TRIGADD|" + c.i + "|" + encodeURIComponent(w) + "|" + encodeURIComponent(a));
+    };
+  }
+}
+
+renderCmds();
+renderChats();
+</script>
+</body>
+</html>
     var a = document.getElementById("trigAnswer").value.trim();
     if (!w) { toast("Впиши слово"); return; }
     if (!a) { toast("Впиши ответ"); return; }
