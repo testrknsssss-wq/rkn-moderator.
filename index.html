@@ -217,34 +217,35 @@ function fallbackCopy(c, done){
 }
 
 /* Аватар того, кто запустил приложение — вместо щита.
-   Запускается СРАЗУ, до всего остального. */
-function setLetter(logo, u){
-  var src = (u && (u.first_name || u.username)) || "";
-  var ch = String(src).trim().charAt(0).toUpperCase();
+   Данные берутся из снимка бота (un/fn), затем из Telegram. */
+function setLetter(logo, name){
+  var ch = String(name || "").trim().charAt(0).toUpperCase();
   logo.textContent = ch || "🛡️";
   logo.style.fontSize = ch ? "24px" : "";
 }
 function setupAvatar(){
   try {
     var logo = document.getElementById("headLogo");
-    if (!logo) return;
-    var u = (WA && WA.initDataUnsafe && WA.initDataUnsafe.user) ? WA.initDataUnsafe.user : null;
-    if (!u) return;
-    var name = u.first_name || u.username || "";
+    if (!logo || logo.dataset.done) return;
+    var u = (WA && WA.initDataUnsafe && WA.initDataUnsafe.user) ? WA.initDataUnsafe.user : {};
+    var un = (window.ME_UN || u.username || "").toString().replace(/^@/, "");
+    var fn = (window.ME_FN || u.first_name || "").toString();
+    var name = fn || un;
+    if (!un && !u.photo_url) { if (name) setLetter(logo, name); return; }
     if (name) {
       var sub = document.getElementById("headSub");
-      if (sub) sub.textContent = "Запустил: " + name + (u.username ? " (@" + u.username + ")" : "");
+      if (sub) sub.textContent = "Запустил: " + name + (un ? " (@" + un + ")" : "");
     }
-    setLetter(logo, u);
+    setLetter(logo, name);
     var urls = [];
     if (u.photo_url) urls.push(u.photo_url);
-    if (u.username) urls.push("https://t.me/i/userpic/320/" + encodeURIComponent(u.username) + ".jpg");
+    if (un) urls.push("https://t.me/i/userpic/320/" + encodeURIComponent(un) + ".jpg");
     var i = 0;
     function tryNext(){
-      if (i >= urls.length) { setLetter(logo, u); return; }
+      if (i >= urls.length) return;
       var img = document.createElement("img");
       img.alt = "";
-      img.onload = function(){ logo.innerHTML = ""; logo.appendChild(img); logo.style.fontSize = ""; };
+      img.onload = function(){ logo.innerHTML = ""; logo.appendChild(img); logo.style.fontSize = ""; logo.dataset.done = "1"; };
       img.onerror = function(){ i++; tryNext(); };
       img.src = urls[i];
     }
@@ -274,7 +275,7 @@ try {
     var txt = d;
     if (txt.charAt(0) !== "{") txt = b64decode(txt);
     var payload = JSON.parse(txt);
-    if (payload && payload.chats) { CHATS = payload.chats; HASDATA = true; }
+    if (payload && payload.chats) { CHATS = payload.chats; HASDATA = true; if (payload.un) window.ME_UN = payload.un; if (payload.fn) window.ME_FN = payload.fn; setupAvatar(); }
   }
 } catch(e) { CHATS = []; HASDATA = false; }
 
