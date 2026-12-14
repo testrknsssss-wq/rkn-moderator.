@@ -64,7 +64,6 @@
   }
   .cmd-item b{color:var(--tg-theme-link-color,#6ab3f5)}
   .cmd-item span{display:block;opacity:.65;font-size:13px;margin-top:3px}
-  .chat-title{font-size:18px;font-weight:700}
   .chat-rank{font-size:13px;opacity:.7;margin:3px 0 10px}
   .tog{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px}
   .tog input{width:22px;height:22px;margin:0;accent-color:#4a90d9}
@@ -140,7 +139,6 @@
   <div id="plusBox"></div>
 
   <button class="btn" id="farmBtn" onclick="collectFarm()">🚜 Собрать ферму</button>
-  <div class="hint" id="farmHint"></div>
 
   <h3>💰 Баланс</h3>
   <div class="card balance"><b id="balVal">0</b> РКН токенов</div>
@@ -148,7 +146,6 @@
   <h3>🎯 Квесты</h3>
   <div class="card">
     <div id="quests"><div class="hint">Квесты появятся, когда напишешь в чате с ботом.</div></div>
-    <div class="hint" id="questCtx"></div>
   </div>
 
   <h3>🎁 Перевод токенов</h3>
@@ -287,8 +284,6 @@ function renderProfile(){
   }
 
   renderFarmBtn();
-  var fh = document.getElementById("farmHint");
-  if (PROF.ft) fh.textContent = "Ферма и квесты считаются в чате: " + PROF.ft;
 
   document.getElementById("balVal").textContent = (parseInt(PROF.bal || 0, 10) || 0);
 
@@ -385,7 +380,6 @@ function renderManage(){
   var c = CHATS[i];
   var html = "";
 
-  /* кнопка сверху + выпадающий список вниз */
   html += '<button class="chat-select-btn" id="chatSelectBtn" type="button">' +
     '<span>' + esc(c.t || ("Чат " + c.i)) + '</span>' +
     '<span class="chev' + (manageOpen ? " open" : "") + '">▼</span></button>';
@@ -401,7 +395,6 @@ function renderManage(){
   }
   html += '</div><div style="height:12px"></div>';
 
-  /* настройки только выбранного чата */
   var bits = String(c.bits || "0000000000");
   while (bits.length < 10) bits += "0";
   var canFilters = !!c.cf;
