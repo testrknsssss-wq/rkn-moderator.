@@ -1252,7 +1252,7 @@ function renderTriggers(chat) {
 
   byId("triggersList").innerHTML = html;
   byId("triggerCount").textContent =
-    "Триггеров: " + Number(chat.tc || 0) + " из " + Number(chat.tm || 5);
+    "Триггеров: " + Number(chat.tc || 0) + " из " + Number(chat.tm || 15);
 
   var notice = byId("triggerNotice");
   if (canTriggers) {
