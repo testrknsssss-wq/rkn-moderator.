@@ -1,1411 +1,177 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang='ru'>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Роскомнадзор</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Роскомнадзор — Mini App</title>
+<script src='https://telegram.org/js/telegram-web-app.js'></script>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --bg: var(--tg-theme-bg-color, #ffffff);
-  --text: var(--tg-theme-text-color, #111111);
-  --hint: var(--tg-theme-hint-color, #777777);
-  --button: var(--tg-theme-button-color, #2f6fed);
-  --button-text: var(--tg-theme-button-text-color, #ffffff);
-  --secondary-bg: var(--tg-theme-secondary-bg-color, #f2f2f5);
-  --section-bg: var(--tg-theme-section-bg-color, #ffffff);
-  --separator: rgba(128, 128, 128, .28);
-  --green: #2fae5f;
-  --red: #e04848;
-  --gold: #c99600;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  background: var(--secondary-bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding-bottom: 92px;
-}
-
-.page {
-  display: none;
-  padding: 14px 14px 24px;
-}
-
-.page.active {
-  display: block;
-}
-
-.card {
-  background: var(--section-bg);
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 14px;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, .06);
-}
-
-.card h2 {
-  font-size: 20px;
-  line-height: 1.25;
-  margin-bottom: 8px;
-}
-
-.card h3 {
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.muted {
-  color: var(--hint);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.profile-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.avatar {
-  width: 72px;
-  height: 72px;
-  min-width: 72px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--button);
-  color: var(--button-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: none;
-}
-
-.profile-name {
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 1.2;
-  word-break: break-word;
-}
-
-.profile-meta {
-  color: var(--hint);
-  font-size: 14px;
-  line-height: 1.45;
-  margin-top: 4px;
-  word-break: break-word;
-}
-
-.plus-box {
-  margin-top: 16px;
-  padding-top: 15px;
-  border-top: 1px solid var(--separator);
-}
-
-.plus-active {
-  color: var(--gold);
-  font-weight: 800;
-  font-size: 16px;
-}
-
-.plus-date {
-  color: var(--hint);
-  font-size: 14px;
-  margin-top: 4px;
-}
-
-.button {
-  width: 100%;
-  border: 0;
-  border-radius: 14px;
-  padding: 14px 16px;
-  background: var(--button);
-  color: var(--button-text);
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.button:disabled {
-  opacity: .48;
-  cursor: default;
-}
-
-.button.green {
-  background: var(--green);
-}
-
-.button.gold {
-  background: #e8b400;
-  color: #211a00;
-}
-
-.button.secondary {
-  background: var(--secondary-bg);
-  color: var(--text);
-}
-
-.farm-info {
-  text-align: center;
-  color: var(--hint);
-  font-size: 14px;
-  margin-top: 10px;
-  min-height: 20px;
-}
-
-.balance {
-  font-size: 34px;
-  font-weight: 900;
-  line-height: 1.1;
-  margin-top: 4px;
-}
-
-.balance-label {
-  color: var(--hint);
-  font-size: 14px;
-}
-
-.quest {
-  padding: 13px 0;
-  border-top: 1px solid var(--separator);
-}
-
-.quest:first-of-type {
-  border-top: 0;
-  padding-top: 2px;
-}
-
-.quest-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: flex-start;
-  margin-bottom: 8px;
-}
-
-.quest-name {
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.quest-state {
-  font-size: 13px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.quest-state.done {
-  color: var(--green);
-}
-
-.quest-state.not-done {
-  color: var(--hint);
-}
-
-.progress {
-  height: 9px;
-  border-radius: 99px;
-  background: var(--secondary-bg);
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  border-radius: 99px;
-  background: var(--green);
-  transition: width .25s ease;
-}
-
-.input,
-select,
-textarea {
-  width: 100%;
-  border: 1px solid var(--separator);
-  border-radius: 13px;
-  background: var(--bg);
-  color: var(--text);
-  padding: 13px 14px;
-  font-size: 16px;
-  outline: none;
-}
-
-.input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--button);
-}
-
-.field {
-  margin-bottom: 11px;
-}
-
-.field label {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 7px;
-}
-
-.transfer-grid {
-  display: grid;
-  grid-template-columns: 1.45fr .75fr;
-  gap: 10px;
-}
-
-.bottom-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 74px;
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-  background: var(--section-bg);
-  border-top: 1px solid var(--separator);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  z-index: 20;
-}
-
-.nav-btn {
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: var(--hint);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.nav-btn.active {
-  background: var(--secondary-bg);
-  color: var(--button);
-}
-
-.search-box {
-  margin-bottom: 14px;
-}
-
-.command-group-title {
-  font-size: 18px;
-  font-weight: 800;
-  margin: 18px 2px 10px;
-}
-
-.command-group-title:first-child {
-  margin-top: 2px;
-}
-
-.command-card {
-  background: var(--section-bg);
-  border-radius: 15px;
-  padding: 13px 14px;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
-}
-
-.command-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.command-name {
-  font-weight: 900;
-  font-size: 16px;
-  word-break: break-word;
-}
-
-.command-desc {
-  color: var(--hint);
-  font-size: 14px;
-  line-height: 1.35;
-  margin-top: 3px;
-}
-
-.mini-button {
-  border: 0;
-  border-radius: 11px;
-  padding: 9px 11px;
-  background: var(--button);
-  color: var(--button-text);
-  font-size: 13px;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.chat-selector-btn {
-  width: 100%;
-  border: 1px solid var(--separator);
-  border-radius: 15px;
-  background: var(--section-bg);
-  color: var(--text);
-  padding: 15px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 16px;
-  font-weight: 800;
-  text-align: left;
-  cursor: pointer;
-}
-
-.chat-selector-btn:disabled {
-  opacity: .55;
-  cursor: default;
-}
-
-.selector-arrow {
-  color: var(--hint);
-  transition: transform .2s ease;
-}
-
-.selector-arrow.open {
-  transform: rotate(180deg);
-}
-
-.chat-list {
-  display: none;
-  margin-top: 8px;
-  background: var(--section-bg);
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, .06);
-}
-
-.chat-list.open {
-  display: block;
-}
-
-.chat-list-item {
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid var(--separator);
-  background: transparent;
-  color: var(--text);
-  padding: 14px 16px;
-  text-align: left;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.chat-list-item:last-child {
-  border-bottom: 0;
-}
-
-.chat-list-item.selected {
-  background: var(--secondary-bg);
-  color: var(--button);
-  font-weight: 800;
-}
-
-.chat-list-item small {
-  display: block;
-  color: var(--hint);
-  font-size: 12px;
-  font-weight: 500;
-  margin-top: 3px;
-}
-
-.management-settings {
-  display: none;
-  margin-top: 14px;
-}
-
-.management-settings.visible {
-  display: block;
-}
-
-.rank-text {
-  display: inline-block;
-  margin-top: 7px;
-  padding: 5px 9px;
-  border-radius: 99px;
-  background: var(--secondary-bg);
-  color: var(--button);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.filter-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 0;
-  border-top: 1px solid var(--separator);
-}
-
-.filter-row:first-of-type {
-  border-top: 0;
-}
-
-.filter-name {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.switch {
-  position: relative;
-  width: 50px;
-  height: 30px;
-  min-width: 50px;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
-  inset: 0;
-  border-radius: 99px;
-  background: #b9bec7;
-  transition: .2s;
-  cursor: pointer;
-}
-
-.slider:before {
-  content: "";
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #ffffff;
-  left: 3px;
-  top: 3px;
-  transition: .2s;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
-}
-
-.switch input:checked + .slider {
-  background: var(--green);
-}
-
-.switch input:checked + .slider:before {
-  transform: translateX(20px);
-}
-
-.switch input:disabled + .slider {
-  opacity: .45;
-  cursor: default;
-}
-
-.segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.segment-btn {
-  border: 1px solid var(--separator);
-  border-radius: 12px;
-  background: var(--secondary-bg);
-  color: var(--text);
-  padding: 11px;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.segment-btn.selected {
-  background: var(--button);
-  border-color: var(--button);
-  color: var(--button-text);
-}
-
-.segment-btn:disabled {
-  opacity: .45;
-  cursor: default;
-}
-
-.setting-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 800;
-  margin: 16px 0 8px;
-}
-
-.trigger-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 0;
-  border-top: 1px solid var(--separator);
-}
-
-.trigger-item:first-of-type {
-  border-top: 0;
-}
-
-.trigger-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.trigger-word {
-  font-weight: 800;
-  word-break: break-word;
-}
-
-.trigger-answer {
-  color: var(--hint);
-  font-size: 13px;
-  line-height: 1.35;
-  margin-top: 2px;
-  word-break: break-word;
-}
-
-.delete-btn {
-  border: 0;
-  border-radius: 10px;
-  padding: 8px 10px;
-  background: rgba(224, 72, 72, .12);
-  color: var(--red);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.delete-btn:disabled {
-  opacity: .45;
-  cursor: default;
-}
-
-.empty {
-  color: var(--hint);
-  font-size: 14px;
-  line-height: 1.45;
-  padding: 10px 0;
-}
-
-.notice {
-  border-radius: 13px;
-  padding: 12px 13px;
-  background: var(--secondary-bg);
-  color: var(--hint);
-  font-size: 14px;
-  line-height: 1.45;
-  margin-bottom: 12px;
-}
-
-@media (max-width: 380px) {
-  .transfer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .profile-head {
-    align-items: flex-start;
-  }
-
-  .avatar {
-    width: 62px;
-    height: 62px;
-    min-width: 62px;
-    font-size: 24px;
-  }
-}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#05070d;color:#eef2ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.bg-photo{position:fixed;inset:0;z-index:0;background:url('bg.jpg') center/cover no-repeat,url('https://t.me/i/userpic/320/Rockomnadzor_moderator_bot.jpg') center/cover no-repeat;opacity:.17}
+.bg-shade{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% -10%,rgba(59,110,246,.35),transparent 60%),linear-gradient(rgba(3,5,10,.80),rgba(3,5,10,.95))}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+#app{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:14px 14px 96px}
+header{text-align:center;padding:8px 0 2px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:#9fb0d0;font-size:13px}
+.card{background:rgba(14,20,36,.80);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:14px;margin:12px 0;backdrop-filter:blur(8px)}
+.card h3{margin:2px 0 10px;font-size:16px}
+.card h4{margin:14px 0 6px;font-size:14px;color:#c4d2f2}
+.page{display:none}
+.page.active{display:block}
+.big{font-size:19px;font-weight:700}
+.muted{color:#9fb0d0;font-size:13px}
+.profiletop{display:flex;gap:12px;align-items:center}
+#av{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25);background:#1b2742}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;font-weight:600;color:#fff;background:#2f6fed;cursor:pointer}
+.btn.gold{background:#8a6d1d}
+.btn.green{background:#1f8a4c}
+.btn:disabled{opacity:.5;cursor:default}
+.brow{font-size:17px;margin-top:10px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#eef2ff;font-size:15px;margin:6px 0}
+label{display:block;margin-top:10px;font-size:13px;color:#c4d2f2}
+.qrow{margin:10px 0}
+.pbar{height:8px;border-radius:6px;background:rgba(255,255,255,.10);margin-top:5px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#4da3ff;border-radius:6px}
+.srow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.srow:last-child{border-bottom:0}
+.srow span{flex:1;font-size:14px;line-height:1.35}
+.copybtn{border:0;border-radius:9px;padding:8px 11px;background:#1f8a4c;color:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.delbtn{border:0;border-radius:9px;padding:8px 11px;background:#8c2b2b;color:#fff;font-size:13px;cursor:pointer;white-space:nowrap}
+.cmdsec{margin-top:18px}
+.cmdsec:first-child{margin-top:0}
+.frow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+.frow input{width:auto;margin:0;transform:scale(1.25)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;background:rgba(8,12,22,.94);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.tabbtn{flex:1;border:0;background:transparent;color:#9fb0d0;padding:13px 4px 15px;font-size:14px;font-weight:600;cursor:pointer}
+.tabbtn.on{color:#fff;background:rgba(47,111,237,.22)}
+#toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(20px);z-index:5;background:#101a30;border:1px solid rgba(255,255,255,.18);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-
-<main id="page-profile" class="page active">
-  <section class="card">
-    <div class="profile-head">
-      <div class="avatar">
-        <span id="avatarFallback">?</span>
-        <img id="avatarImage" alt="">
-      </div>
-      <div>
-        <div id="userName" class="profile-name">Загрузка…</div>
-        <div id="userMeta" class="profile-meta">Открой Mini App из бота</div>
-      </div>
-    </div>
-
-    <div class="plus-box" id="plusBox"></div>
-  </section>
-
-  <section class="card">
-    <h3>🚜 Ферма</h3>
-    <button id="farmButton" class="button green" type="button">Собрать ферму</button>
-    <div id="farmInfo" class="farm-info"></div>
-  </section>
-
-  <section class="card">
-    <div class="balance-label">Баланс РКН-токенов</div>
-    <div id="balanceValue" class="balance">0</div>
-  </section>
-
-  <section class="card">
-    <h3>🎯 Квесты</h3>
-    <div id="questsList"></div>
-  </section>
-
-  <section class="card">
-    <h3>💸 Перевод токенов</h3>
-
-    <div class="field">
-      <label for="transferTo">Кому</label>
-      <input id="transferTo" class="input" type="text" placeholder="@username или ID" autocomplete="off">
-    </div>
-
-    <div class="field">
-      <label for="transferAmount">Сколько</label>
-      <input id="transferAmount" class="input" type="number" min="1" step="1" placeholder="100" inputmode="numeric">
-    </div>
-
-    <button id="transferButton" class="button" type="button">Отправить</button>
-  </section>
-</main>
-
-<main id="page-commands" class="page">
-  <div class="search-box">
-    <input id="commandSearch" class="input" type="search" placeholder="Поиск команды" autocomplete="off">
-  </div>
-  <div id="commandsList"></div>
-</main>
-
-<main id="page-manage" class="page">
-  <button id="chatSelectorButton" class="chat-selector-btn" type="button">
-    <span id="chatSelectorText">Выбрать чат</span>
-    <span id="chatSelectorArrow" class="selector-arrow">⌄</span>
-  </button>
-
-  <div id="chatList" class="chat-list"></div>
-
-  <div id="managementSettings" class="management-settings">
-    <section class="card">
-      <h2 id="manageChatTitle">Чат</h2>
-      <div id="manageChatId" class="muted"></div>
-      <div><span id="manageChatRank" class="rank-text"></span></div>
-
-      <div id="filterNotice" class="notice" style="margin-top:14px; display:none;">
-        Фильтры может менять только владелец чата и выше.
-      </div>
-
-      <div id="filtersList"></div>
-
-      <span class="setting-label">Варнов до бана</span>
-      <div class="segmented" id="warnSegmented">
-        <button class="segment-btn" type="button" data-warn="2">2</button>
-        <button class="segment-btn" type="button" data-warn="3">3</button>
-        <button class="segment-btn" type="button" data-warn="5">5</button>
-      </div>
-
-      <span class="setting-label">Лимит длинного сообщения</span>
-      <input id="longLimitInput" class="input" type="number" min="100" max="4000" step="50" inputmode="numeric">
-
-      <button id="saveSettingsButton" class="button" type="button" style="margin-top:16px;">
-        Сохранить настройки
-      </button>
-    </section>
-
-    <section class="card">
-      <h3>💬 Триггеры</h3>
-      <div id="triggerNotice" class="notice" style="display:none;"></div>
-      <div id="triggerCount" class="muted" style="margin-bottom:8px;"></div>
-      <div id="triggersList"></div>
-
-      <div style="margin-top:16px;">
-        <div class="field">
-          <label for="triggerWordInput">Слово или фраза</label>
-          <input id="triggerWordInput" class="input" type="text" placeholder="Например: привет" autocomplete="off">
-        </div>
-
-        <div class="field">
-          <label for="triggerAnswerInput">Ответ</label>
-          <textarea id="triggerAnswerInput" class="input" rows="3" placeholder="Текст ответа бота"></textarea>
-        </div>
-
-        <button id="addTriggerButton" class="button secondary" type="button">
-          Добавить триггер
-        </button>
-      </div>
-    </section>
-  </div>
-</main>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" type="button" onclick="showTab('profile', this)">Профиль</button>
-  <button class="nav-btn" type="button" onclick="showTab('commands', this)">Команды</button>
-  <button class="nav-btn" type="button" onclick="showTab('manage', this)">Управление</button>
+<div class='bg-photo'></div>
+<div class='bg-shade'></div>
+<canvas id='snow'></canvas>
+<div id='app'>
+<header><h1>🛡 Роскомнадзор</h1><p>Mini App модератора</p></header>
+<section id='pg-profile' class='page active'>
+<div class='card profiletop'>
+<img id='av' alt=''>
+<div><div id='uname' class='big'>…</div><div id='uidline' class='muted'></div><div id='plusline' class='muted'></div></div>
+</div>
+<div class='card'>
+<button id='plusbtn' class='btn gold'>⭐ Подключить РКН+ — 100 ⭐</button>
+<button id='farmbtn' class='btn green'>🚜 Собрать ферму</button>
+<div class='brow'>💰 Баланс РКН: <b id='balval'>0</b></div>
+</div>
+<div class='card'><h3>📋 Квесты</h3><div id='qlist'></div></div>
+<div class='card'><h3>🎁 Перевод токенов</h3>
+<input id='toin' placeholder='Кому: @юзернейм или ID'>
+<input id='amtin' type='number' placeholder='Сколько РКН'>
+<button id='givebtn' class='btn'>Отправить</button>
+</div>
+</section>
+<section id='pg-commands' class='page'>
+<div class='card'><h3>📋 Команды</h3><p class='muted'>Нажми «Копировать», вставь команду в группу и допиши цель или время где нужно.</p><div id='cmdlist'></div></div>
+</section>
+<section id='pg-chats' class='page'>
+<select id='chatsel'></select>
+<div class='card'>
+<h3 id='chattitle'>Управление чатом</h3>
+<div id='triginfo' class='muted'></div>
+<h4>Фильтры</h4><div id='filtbox'></div>
+<label>Лимит варнов до бана</label>
+<select id='warnsel'><option>2</option><option>3</option><option>5</option></select>
+<label>Лимит длинных сообщений</label>
+<input id='llin' type='number'>
+<button id='savebtn' class='btn'>Сохранить фильтры</button>
+</div>
+<div class='card'>
+<h3>Триггеры</h3><div id='triglist'></div>
+<input id='twin' placeholder='Слово или фраза'>
+<input id='tain' placeholder='Ответ'>
+<button id='addtrig' class='btn'>Добавить триггер</button>
+</div>
+</section>
+</div>
+<nav>
+<button class='tabbtn on' data-pg='pg-profile'>👤 Профиль</button>
+<button class='tabbtn' data-pg='pg-commands'>📋 Команды</button>
+<button class='tabbtn' data-pg='pg-chats'>⚙️ Управление</button>
 </nav>
-
+<div id='toast'></div>
 <script>
-var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-
-if (tg) {
-  tg.ready();
-  tg.expand();
+try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();try{Telegram.WebApp.setHeaderColor('#05070d');}catch(e){}try{Telegram.WebApp.setBackgroundColor('#05070d');}catch(e){}}}catch(e){}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2200);}
+function send(d){try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.sendData){Telegram.WebApp.sendData(d);return true;}}catch(e){}toast('Открой Mini App кнопкой из чата с ботом');return false;}
+function copyText(t){function done(){toast('Скопировано: '+t);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast(t);}ta.remove();}}
+function loadData(){try{var p=new URLSearchParams(location.search);var d=p.get('d');if(!d)return null;d=d.split('-').join('+').split('_').join('/');while(d.length%4)d+='=';var bin=atob(d);var bytes=Uint8Array.from(bin,function(c){return c.charCodeAt(0);});return JSON.parse(new TextDecoder().decode(bytes));}catch(e){return null;}}
+var DATA=loadData();
+function show(id){document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id===id);});document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('on',b.dataset.pg===id);});window.scrollTo(0,0);}
+document.querySelectorAll('.tabbtn').forEach(function(b){b.onclick=function(){show(b.dataset.pg);};});
+var QDEF=[['20 сообщений в чате',20],['80 сообщений в чате',80],['Собрать ферму',1],['Ночной дозор: 5 ночью',5]];
+var farmEnd=0,farmAmt=20;
+function farmLabel(){var rem=farmEnd?Math.max(0,Math.round((farmEnd-Date.now())/1000)):0;var btn=document.getElementById('farmbtn');if(rem>0){btn.disabled=true;btn.textContent='🚜 Ферма на кд: '+Math.floor(rem/3600)+'ч '+Math.floor((rem%3600)/60)+'м';}else{btn.disabled=false;btn.textContent='🚜 Собрать ферму +'+farmAmt+' РКН';}}
+function renderProfile(){
+var ql=document.getElementById('qlist');
+if(!DATA){document.getElementById('uname').textContent='Открой из ЛС бота';document.getElementById('uidline').textContent='Нужна кнопка после /миниапп — без неё данных нет, там и берётся 0';document.getElementById('plusbtn').disabled=true;document.getElementById('farmbtn').disabled=true;document.getElementById('givebtn').disabled=true;ql.textContent='Данные придут, когда откроешь приложение кнопкой в личке с ботом.';return;}
+var prof=DATA.prof||{};
+document.getElementById('uname').textContent=DATA.fn||DATA.un||DATA.uid;
+document.getElementById('uidline').textContent='ID: '+DATA.uid+(DATA.un?' • @'+DATA.un:'');
+var av=document.getElementById('av');av.onerror=function(){av.style.display='none';};if(DATA.un)av.src='https://t.me/i/userpic/320/'+DATA.un+'.jpg';else av.style.display='none';
+var now=Math.floor(Date.now()/1000);
+var plusBtn=document.getElementById('plusbtn'),plusLine=document.getElementById('plusline');
+if(prof.pu&&prof.pu>now){plusLine.textContent='⭐ РКН+ активна до '+new Date(prof.pu*1000).toLocaleDateString('ru-RU');plusBtn.style.display='none';}
+else{plusLine.textContent='РКН+ не подключена';plusBtn.style.display='block';plusBtn.onclick=function(){send('BUYPLUS');};}
+document.getElementById('balval').textContent=prof.bal||0;
+farmAmt=prof.fa||20;
+var rem0=0;if(prof.fl&&DATA.ts)rem0=Math.max(0,(DATA.ts+prof.fl)-now);else if(prof.fl)rem0=prof.fl;
+farmEnd=rem0>0?Date.now()+rem0*1000:0;
+farmLabel();
+document.getElementById('farmbtn').onclick=function(){if(!farmEnd)send('FARM|'+(prof.fc||DATA.uid));};
+setInterval(farmLabel,20000);
+ql.innerHTML='';
+var qs=prof.q||[];
+QDEF.forEach(function(qd,i){var en=qs[i]||[0,qd[1],0];var val=en[0]||0,lim=en[1]||qd[1],done=en[2];var row=document.createElement('div');row.className='qrow';var s=document.createElement('span');s.textContent=qd[0]+': '+(done?'выполнено ✓':val+'/'+lim);row.appendChild(s);var bar=document.createElement('div');bar.className='pbar';var fill=document.createElement('i');fill.style.width=(done?100:Math.min(100,Math.round(val*100/Math.max(1,lim))))+'%';bar.appendChild(fill);row.appendChild(bar);ql.appendChild(row);});
+document.getElementById('givebtn').onclick=function(){var to=document.getElementById('toin').value.trim();var amt=parseInt(document.getElementById('amtin').value,10);if(!to){toast('Укажи кому отправить');return;}if(!amt||amt<=0){toast('Укажи сумму больше 0');return;}send('GIVE|'+encodeURIComponent(to)+'|'+amt);};
 }
-
-function decodePayload() {
-  var params = new URLSearchParams(window.location.search);
-  var raw = params.get("d") || "";
-
-  if (!raw) {
-    return {};
-  }
-
-  try {
-    var normalized = raw.replace(/-/g, "+").replace(/_/g, "/");
-    while (normalized.length % 4) {
-      normalized += "=";
-    }
-
-    var binary = atob(normalized);
-    var bytes = new Uint8Array(binary.length);
-
-    for (var i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-
-    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
-  } catch (e) {
-    return {};
-  }
-}
-
-var DATA = decodePayload();
-var PROF = DATA.prof || {};
-var CHATS = Array.isArray(DATA.chats) ? DATA.chats : [];
-var TG_USER = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : {};
-
-var UID = String(TG_USER.id || DATA.uid || "");
-var USERNAME = String(TG_USER.username || DATA.un || "").replace(/^@/, "");
-var FIRST_NAME = String(TG_USER.first_name || DATA.fn || "Пользователь");
-
-function byId(id) {
-  return document.getElementById(id);
-}
-
-function esc(value) {
-  return String(value == null ? "" : value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function numberText(value) {
-  var n = Number(value || 0);
-  if (!isFinite(n)) n = 0;
-  return Math.floor(n).toLocaleString("ru-RU");
-}
-
-function sendData(value) {
-  if (tg && typeof tg.sendData === "function") {
-    tg.sendData(value);
-  } else {
-    alert("Открой приложение кнопкой из чата с ботом.");
-  }
-}
-
-function showTab(name, button) {
-  var pages = ["profile", "commands", "manage"];
-
-  pages.forEach(function(page) {
-    byId("page-" + page).classList.toggle("active", page === name);
-  });
-
-  document.querySelectorAll(".nav-btn").forEach(function(btn) {
-    btn.classList.remove("active");
-  });
-
-  if (button) {
-    button.classList.add("active");
-  }
-
-  window.scrollTo(0, 0);
-}
-
-function initials(name) {
-  var parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
-  var result = "";
-
-  for (var i = 0; i < Math.min(2, parts.length); i++) {
-    result += parts[i].charAt(0).toUpperCase();
-  }
-
-  return result || "?";
-}
-
-function renderProfileHead() {
-  byId("userName").textContent = FIRST_NAME || "Пользователь";
-  byId("avatarFallback").textContent = initials(FIRST_NAME);
-
-  var meta = [];
-  if (USERNAME) meta.push("@" + USERNAME);
-  if (UID) meta.push("ID: " + UID);
-  byId("userMeta").textContent = meta.join("  •  ");
-
-  var photo = TG_USER.photo_url || "";
-  if (photo) {
-    var img = byId("avatarImage");
-    img.src = photo;
-    img.style.display = "block";
-    byId("avatarFallback").style.display = "none";
-    img.onerror = function() {
-      img.style.display = "none";
-      byId("avatarFallback").style.display = "block";
-    };
-  }
-}
-
-function renderPlus() {
-  var box = byId("plusBox");
-  var until = Number(PROF.pu || 0);
-  var now = Math.floor(Date.now() / 1000);
-
-  if (until > now) {
-    var dateText = "";
-    if (until >= 4102444800) {
-      dateText = "Подписка активна";
-    } else {
-      dateText = "Действует до " + new Date(until * 1000).toLocaleDateString("ru-RU", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-    }
-
-    box.innerHTML =
-      '<div class="plus-active">⭐ РКН+ активен</div>' +
-      '<div class="plus-date">' + esc(dateText) + '</div>';
-    return;
-  }
-
-  box.innerHTML =
-    '<button id="buyPlusButton" class="button gold" type="button">' +
-    'Подключить РКН+ за 100 ⭐</button>';
-
-  byId("buyPlusButton").addEventListener("click", function() {
-    sendData("BUYPLUS");
-  });
-}
-
-var farmLoadedAt = Date.now();
-var farmLeftAtLoad = Math.max(0, Number(PROF.fl || 0));
-var farmChatId = PROF.fc ? String(PROF.fc) : UID;
-var farmAmount = Number(PROF.fa || 20) === 40 ? 40 : 20;
-
-function farmLeftNow() {
-  var passed = Math.floor((Date.now() - farmLoadedAt) / 1000);
-  return Math.max(0, farmLeftAtLoad - passed);
-}
-
-function leftText(seconds) {
-  var h = Math.floor(seconds / 3600);
-  var m = Math.floor((seconds % 3600) / 60);
-
-  if (h > 0) {
-    return h + "ч " + m + "м";
-  }
-  return m + "м";
-}
-
-function renderFarm() {
-  var left = farmLeftNow();
-  var button = byId("farmButton");
-  var info = byId("farmInfo");
-
-  if (left > 0) {
-    button.disabled = true;
-    button.textContent = "Ферма на кулдауне";
-    info.textContent = "До следующей фермы: " + leftText(left);
-  } else {
-    button.disabled = false;
-    button.textContent = "Собрать ферму +" + farmAmount + " РКН";
-    info.textContent = "Ферма готова";
-  }
-}
-
-byId("farmButton").addEventListener("click", function() {
-  if (farmLeftNow() > 0) return;
-  sendData("FARM|" + farmChatId);
-});
-
-setInterval(renderFarm, 1000);
-
-function renderBalance() {
-  byId("balanceValue").textContent = numberText(PROF.bal || 0);
-}
-
-function renderQuests() {
-  var defs = [
-    { name: "20 сообщений за день", index: 0 },
-    { name: "80 сообщений за день", index: 1 },
-    { name: "Собрать ферму", index: 2 },
-    { name: "Ночные сообщения 00:00–06:00", index: 3 }
-  ];
-
-  var quests = Array.isArray(PROF.q) ? PROF.q : [];
-  var html = "";
-
-  defs.forEach(function(def) {
-    var item = Array.isArray(quests[def.index]) ? quests[def.index] : [0, 1, 0];
-    var current = Math.max(0, Number(item[0] || 0));
-    var target = Math.max(1, Number(item[1] || 1));
-    var done = Number(item[2] || 0) === 1 || current >= target;
-    var shown = Math.min(current, target);
-    var percent = Math.min(100, Math.round(shown * 100 / target));
-
-    html +=
-      '<div class="quest">' +
-        '<div class="quest-head">' +
-          '<div class="quest-name">' + esc(def.name) + '</div>' +
-          '<div class="quest-state ' + (done ? "done" : "not-done") + '">' +
-            (done ? "Выполнено" : shown + "/" + target) +
-          '</div>' +
-        '</div>' +
-        '<div class="progress"><div class="progress-bar" style="width:' + percent + '%"></div></div>' +
-      '</div>';
-  });
-
-  byId("questsList").innerHTML = html;
-}
-
-byId("transferButton").addEventListener("click", function() {
-  var to = byId("transferTo").value.trim();
-  var amount = Number(byId("transferAmount").value);
-
-  if (!to) {
-    alert("Укажи, кому отправить токены.");
-    return;
-  }
-
-  if (!isFinite(amount) || amount <= 0 || Math.floor(amount) !== amount) {
-    alert("Укажи целое положительное количество токенов.");
-    return;
-  }
-
-  sendData("GIVE|" + encodeURIComponent(to) + "|" + amount);
-});
-
-var COMMAND_GROUPS = [
-  {
-    title: "Основное",
-    items: [
-      ["/start", "Запуск бота и главное меню"],
-      ["/help", "Список команд"],
-      ["/команды", "Краткий список команд"],
-      ["/миниапп", "Открыть это приложение"],
-      ["/инфо", "Профиль, баланс и статистика"],
-      ["/баланс", "Баланс РКН-токенов"],
-      ["/пинг", "Проверить, отвечает ли бот"],
-      ["/топ", "Топ участников по сообщениям"],
-      ["/язык", "Сменить язык бота"]
-    ]
-  },
-  {
-    title: "Модерация",
-    items: [
-      ["/бан", "Забанить пользователя"],
-      ["/разбан", "Снять бан"],
-      ["/кик", "Кикнуть пользователя"],
-      ["/мут", "Замутить пользователя"],
-      ["/размут", "Снять мут"],
-      ["/варн", "Выдать предупреждение"],
-      ["/варны", "Посмотреть варны"],
-      ["/снятьварн", "Снять варн"],
-      ["/удалить", "Удалить сообщение"],
-      ["/чистка", "Очистить сообщения"],
-      ["/закреп", "Закрепить сообщение"],
-      ["/откреп", "Открепить сообщение"],
-      ["/закрыть", "Закрыть чат"],
-      ["/открыть", "Открыть чат"],
-      ["/банлист", "Список забаненных"],
-      ["/репорт", "Отправить жалобу админам"],
-      ["/голосование", "Голосование за наказание"],
-      ["/созвать", "Позвать всех участников"],
-      ["/ранг", "Посмотреть ранг пользователя"],
-      ["/ранги", "Список рангов"],
-      ["/повысить", "Выдать ранг"],
-      ["/понизить", "Снять ранг"],
-      ["/капча+", "Расширенная капча"]
-    ]
-  },
-  {
-    title: "Настройки чата",
-    items: [
-      ["/настройки", "Настройки фильтров"],
-      ["/правила", "Правила чата"],
-      ["/приветствие", "Приветствие новых участников"],
-      ["/триггер", "Добавить триггер"],
-      ["/триггеры", "Список триггеров"],
-      ["/антиспам", "Проверка участников по РКН-антиспаму"]
-    ]
-  },
-  {
-    title: "Экономика",
-    items: [
-      ["/ферма", "+20 РКН-токенов раз в 24 часа"],
-      ["/бонус", "Бонус для пользователей РКН+"],
-      ["/квесты", "Ежедневные задания"],
-      ["/магазин", "Покупки за РКН-токены"],
-      ["/подарить", "Подарить токены пользователю"],
-      ["/подписка", "Информация о РКН+"],
-      ["/промо", "Активировать промокод"],
-      ["/промокод", "Активировать промокод"],
-      ["/удвоить", "Ставка с шансом удвоения"]
-    ]
-  },
-  {
-    title: "Развлечения",
-    items: [
-      ["/розыгрыш", "Запустить розыгрыш"],
-      ["/крокодил", "Игра в крокодила"],
-      ["/скажи", "Бот повторит твой текст"],
-      ["/инфа", "Случайная вероятность события"]
-    ]
-  }
+var CMDS=[
+['🛡 Модерация',[['/бан','/бан','Забанить (реплаем, @ или ID)'],['/разбан','/разбан','Разбанить'],['/кик','/кик','Кикнуть'],['/мут 10м','/мут 10м','Замутить: 10м / 1ч / 1д'],['/размут','/размут','Размутить'],['/варн','/варн','Выдать варн (3 = бан)'],['/варны','/варны','Список варнов юзера'],['/снятьварн','/снятьварн','Снять варн'],['/ранг','/ранг','Ранг юзера'],['/повысить 3','/повысить 3','Выдать ранг 1-6'],['/понизить','/понизить','Понизить ранг'],['/банлист','/банлист','Список забаненных'],['/чистка 100','/чистка 100','Удалить 1-1000 сообщений'],['/закреп','/закреп','Закрепить сообщение'],['/откреп','/откреп','Открепить'],['/закрыть','/закрыть','Закрыть чат'],['/открыть','/открыть','Открыть чат'],['/правила','/правила','Показать правила чата'],['/приветствие','/приветствие','Своё приветствие с фото или видео'],['+приветствие текст','+приветствие ','Быстро задать приветствие текстом'],['-приветствие','-приветствие','Сбросить приветствие'],['/удалить','/удалить','Удаляет сообщение юзера (реплай)'],['/голосование бан','/голосование бан','Голосование за наказание (реплай)'],['/репорт','/репорт','Жалоба админам (реплай)'],['/созвать всех','/созвать всех','Тегнуть всех в чате'],['/топ','/топ','Топ по сообщениям'],['/скажи текст','/скажи ','Бот повторит твои слова'],['/триггер слово текст','/триггер ','Добавить триггер: слово, мут, бан, варн или кик'],['/триггеры','/триггеры','Список триггеров чата'],['+триггер слово текст','+триггер ','Быстро добавить триггер'],['-триггер слово','-триггер ','Быстро удалить триггер'],['/капча+','/капча+','Расширенная капча, только РКН+'],['/настройки','/настройки','Фильтры: ссылки, @, пересылки, мат, капс, флуд, привет, капча'],['+системные','+системные','Автоудаление системных сообщений вкл'],['-системные','-системные','Автоудаление системных сообщений выкл'],['/язык','/язык','Сменить язык']]],
+['🪙 Экономика',[['/ферма','/ферма','+20 РКН раз в 24ч, с 2x — 40'],['/квесты','/квесты','Ежедневные квесты'],['/баланс','/баланс','Твои РКН токены'],['/магазин','/магазин','Иммунитет, 2x ферма, слоты триггеров, купон'],['/подарить 100','/подарить 100','Передать токены реплаем'],['/инфо','/инфо','Профиль: репа, баланс, сообщений']]],
+['🎲 Развлечения',[['/инфа 1%-100%','/инфа ','Вероятность в %'],['/розыгрыш 5м Приз','/розыгрыш 5м ','Розыгрыш с кнопкой Участвовать'],['/крокодил','/крокодил','Игра, +25 РКН за победу']]],
+['⭐ РКН+',[['/подписка','/подписка','РКН+ на 100 ⭐ / 30 дней'],['/бонус','/бонус','+50 РКН в день для РКН+']]]
 ];
-
-function renderCommands(filter) {
-  var query = String(filter || "").trim().toLowerCase();
-  var html = "";
-
-  COMMAND_GROUPS.forEach(function(group) {
-    var itemsHtml = "";
-
-    group.items.forEach(function(item) {
-      var cmd = item[0];
-      var desc = item[1];
-
-      if (query && (cmd + " " + desc).toLowerCase().indexOf(query) === -1) {
-        return;
-      }
-
-      itemsHtml +=
-        '<div class="command-card">' +
-          '<div class="command-text">' +
-            '<div class="command-name">' + esc(cmd) + '</div>' +
-            '<div class="command-desc">' + esc(desc) + '</div>' +
-          '</div>' +
-          '<button class="mini-button" type="button" data-cmd="' + esc(cmd) + '">Открыть</button>' +
-        '</div>';
-    });
-
-    if (itemsHtml) {
-      html += '<div class="command-group-title">' + esc(group.title) + '</div>' + itemsHtml;
-    }
-  });
-
-  byId("commandsList").innerHTML = html || '<div class="card muted">Команды не найдены.</div>';
+function renderCommands(){var box=document.getElementById('cmdlist');box.innerHTML='';CMDS.forEach(function(sec){var wrap=document.createElement('div');wrap.className='cmdsec';var h=document.createElement('h4');h.textContent=sec[0];wrap.appendChild(h);sec[1].forEach(function(it){var row=document.createElement('div');row.className='srow';var s=document.createElement('span');s.textContent=it[0]+' — '+it[2];var b=document.createElement('button');b.className='copybtn';b.textContent='Копировать';b.onclick=function(){copyText(it[1]);};row.appendChild(s);row.appendChild(b);wrap.appendChild(row);});box.appendChild(wrap);});}
+var KEYS=[['links','Ссылки'],['usernames','Юзернеймы @'],['forwards','Пересылки'],['mat','Мат'],['caps','Капс'],['flood','Флуд'],['long','Длинные сообщения'],['greet','Приветствие'],['captcha','Капча'],['sysdel','Системные сообщения']];
+function drawChat(){
+var sel=document.getElementById('chatsel');if(!DATA||!DATA.chats||!DATA.chats.length)return;
+var c=DATA.chats[sel.selectedIndex]||DATA.chats[0];if(!c)return;
+document.getElementById('chattitle').textContent=c.t;
+document.getElementById('triginfo').textContent='Триггеров: '+(c.tc||0)+'/'+(c.tm||15)+' • менять могут от ранга '+(c.tmin!=null?c.tmin:4);
+var fb=document.getElementById('filtbox');fb.innerHTML='';
+KEYS.forEach(function(k,i){var row=document.createElement('div');row.className='frow';var s=document.createElement('span');s.textContent=k[1];var inp=document.createElement('input');inp.type='checkbox';inp.dataset.key=k[0];inp.checked=(c.bits&&c.bits[i]==='1');row.appendChild(s);row.appendChild(inp);fb.appendChild(row);});
+document.getElementById('warnsel').value=String(c.warn||3);
+document.getElementById('llin').value=c.ll||800;
+document.getElementById('savebtn').onclick=function(){var pairs=[];document.querySelectorAll('#filtbox input').forEach(function(inp){pairs.push(inp.dataset.key+'='+(inp.checked?'1':'0'));});pairs.push('warn='+document.getElementById('warnsel').value);pairs.push('long_limit='+(document.getElementById('llin').value||800));send('SETALL|'+c.i+'|'+pairs.join(','));};
+var tl=document.getElementById('triglist');tl.innerHTML='';
+(c.tg||[]).forEach(function(e){var row=document.createElement('div');row.className='srow';var s=document.createElement('span');s.textContent=e[0]+' → '+e[1];var b=document.createElement('button');b.className='delbtn';b.textContent='Удалить';var w=e[0];b.onclick=function(){send('TRIGDEL|'+c.i+'|'+encodeURIComponent(w));};row.appendChild(s);row.appendChild(b);tl.appendChild(row);});
+if(!(c.tg||[]).length)tl.textContent='В чате пока нет триггеров.';
+document.getElementById('addtrig').onclick=function(){var w=document.getElementById('twin').value.trim().toLowerCase();var a=document.getElementById('tain').value.trim();if(!w||!a){toast('Заполни слово и ответ');return;}send('TRIGADD|'+c.i+'|'+encodeURIComponent(w)+'|'+encodeURIComponent(a));};
 }
-
-byId("commandsList").addEventListener("click", function(event) {
-  var button = event.target.closest ? event.target.closest("[data-cmd]") : null;
-  if (button) {
-    sendData("CMD|" + button.getAttribute("data-cmd"));
-  }
-});
-
-byId("commandSearch").addEventListener("input", function() {
-  renderCommands(this.value);
-});
-
-var FILTERS = [
-  ["links", "Ссылки"],
-  ["usernames", "Юзернеймы"],
-  ["forwards", "Пересылки"],
-  ["mat", "Мат"],
-  ["caps", "Капс"],
-  ["flood", "Флуд"],
-  ["long", "Длинные сообщения"],
-  ["greet", "Приветствие"],
-  ["captcha", "Капча"],
-  ["sysdel", "Системные сообщения"]
-];
-
-var RANKS = [
-  "участник",
-  "младший модератор",
-  "модератор",
-  "старший модератор",
-  "младший админ",
-  "старший админ",
-  "владелец",
-  "создатель"
-];
-
-var selectedChatId = null;
-var selectedWarn = 3;
-var chatListOpen = false;
-
-function renderFilters() {
-  var html = "";
-
-  FILTERS.forEach(function(filter) {
-    var key = filter[0];
-    var name = filter[1];
-
-    html +=
-      '<div class="filter-row">' +
-        '<div class="filter-name">' + esc(name) + '</div>' +
-        '<label class="switch">' +
-          '<input id="filter-' + key + '" type="checkbox">' +
-          '<span class="slider"></span>' +
-        '</label>' +
-      '</div>';
-  });
-
-  byId("filtersList").innerHTML = html;
+function renderChats(){
+var sel=document.getElementById('chatsel');
+if(!DATA||!DATA.chats||!DATA.chats.length){document.getElementById('triginfo').textContent='Нет доступных чатов. Открой приложение кнопкой после /миниапп в личке с ботом.';return;}
+sel.innerHTML='';DATA.chats.forEach(function(c){var o=document.createElement('option');o.value=c.i;o.textContent=c.t+' • ранг '+c.r;sel.appendChild(o);});
+sel.onchange=drawChat;drawChat();
 }
-
-function renderChatList() {
-  var list = byId("chatList");
-  var button = byId("chatSelectorButton");
-  var label = byId("chatSelectorText");
-
-  if (!CHATS.length) {
-    label.textContent = "Нет доступных чатов";
-    button.disabled = true;
-    list.innerHTML = '<div class="chat-list-item">Нет чатов, доступных для управления.</div>';
-    return;
-  }
-
-  button.disabled = false;
-  label.textContent = "Выбрать чат";
-
-  var html = "";
-
-  CHATS.forEach(function(chat) {
-    var title = String(chat.t || "Чат");
-    var rank = Number(chat.r || 0);
-    var selected = String(chat.i) === String(selectedChatId);
-
-    html +=
-      '<button type="button" class="chat-list-item' + (selected ? " selected" : "") +
-      '" data-chat-id="' + esc(chat.i) + '">' +
-      esc(title) +
-      '<small>ID: ' + esc(chat.i) + ' • Ранг: ' + esc(RANKS[rank] || rank) + '</small>' +
-      '</button>';
-  });
-
-  list.innerHTML = html;
-}
-
-function setControlsEnabled(canFilters, canTriggers) {
-  FILTERS.forEach(function(filter) {
-    var input = byId("filter-" + filter[0]);
-    if (input) input.disabled = !canFilters;
-  });
-
-  byId("longLimitInput").disabled = !canFilters;
-  byId("saveSettingsButton").disabled = !canFilters;
-
-  document.querySelectorAll("#warnSegmented .segment-btn").forEach(function(btn) {
-    btn.disabled = !canFilters;
-  });
-
-  byId("triggerWordInput").disabled = !canTriggers;
-  byId("triggerAnswerInput").disabled = !canTriggers;
-  byId("addTriggerButton").disabled = !canTriggers;
-
-  byId("filterNotice").style.display = canFilters ? "none" : "block";
-}
-
-function renderTriggers(chat) {
-  var triggers = Array.isArray(chat.tg) ? chat.tg : [];
-  var canTriggers = Number(chat.ct || 0) === 1;
-  var html = "";
-
-  if (triggers.length) {
-    triggers.forEach(function(trigger) {
-      var word = Array.isArray(trigger) ? String(trigger[0] || "") : "";
-      var answer = Array.isArray(trigger) ? String(trigger[1] || "") : "";
-
-      html +=
-        '<div class="trigger-item">' +
-          '<div class="trigger-text">' +
-            '<div class="trigger-word">' + esc(word) + '</div>' +
-            '<div class="trigger-answer">' + esc(answer) + '</div>' +
-          '</div>' +
-          '<button type="button" class="delete-btn" data-delete-trigger="' +
-          esc(word) + '"' + (canTriggers ? "" : " disabled") + '>Удалить</button>' +
-        '</div>';
-    });
-  } else {
-    html = '<div class="empty">Триггеров пока нет.</div>';
-  }
-
-  byId("triggersList").innerHTML = html;
-  byId("triggerCount").textContent =
-    "Триггеров: " + Number(chat.tc || 0) + " из " + Number(chat.tm || 15);
-
-  var notice = byId("triggerNotice");
-  if (canTriggers) {
-    notice.style.display = "none";
-  } else {
-    notice.style.display = "block";
-    notice.textContent =
-      "Триггеры доступны от ранга " + Number(chat.tmin || 4) + " и выше.";
-  }
-}
-
-function selectChat(chatId) {
-  selectedChatId = String(chatId);
-
-  var chat = null;
-  for (var i = 0; i < CHATS.length; i++) {
-    if (String(CHATS[i].i) === selectedChatId) {
-      chat = CHATS[i];
-      break;
-    }
-  }
-
-  if (!chat) return;
-
-  byId("chatSelectorText").textContent = String(chat.t || "Чат");
-  byId("manageChatTitle").textContent = String(chat.t || "Чат");
-  byId("manageChatId").textContent = "ID: " + String(chat.i);
-
-  var rank = Number(chat.r || 0);
-  byId("manageChatRank").textContent = "Твой ранг: " + (RANKS[rank] || rank);
-
-  var bits = String(chat.bits || "");
-  FILTERS.forEach(function(filter, index) {
-    var input = byId("filter-" + filter[0]);
-    if (input) {
-      input.checked = bits.charAt(index) === "1";
-    }
-  });
-
-  selectedWarn = [2, 3, 5].indexOf(Number(chat.warn || 3)) >= 0
-    ? Number(chat.warn)
-    : 3;
-
-  document.querySelectorAll("#warnSegmented .segment-btn").forEach(function(btn) {
-    btn.classList.toggle("selected", Number(btn.getAttribute("data-warn")) === selectedWarn);
-  });
-
-  byId("longLimitInput").value = Number(chat.ll || 800);
-
-  var canFilters = Number(chat.cf || 0) === 1;
-  var canTriggers = Number(chat.ct || 0) === 1;
-
-  renderTriggers(chat);
-  setControlsEnabled(canFilters, canTriggers);
-  renderChatList();
-
-  byId("managementSettings").classList.add("visible");
-  closeChatList();
-}
-
-function closeChatList() {
-  chatListOpen = false;
-  byId("chatList").classList.remove("open");
-  byId("chatSelectorArrow").classList.remove("open");
-}
-
-byId("chatSelectorButton").addEventListener("click", function() {
-  if (!CHATS.length) return;
-
-  chatListOpen = !chatListOpen;
-  byId("chatList").classList.toggle("open", chatListOpen);
-  byId("chatSelectorArrow").classList.toggle("open", chatListOpen);
-});
-
-byId("chatList").addEventListener("click", function(event) {
-  var button = event.target.closest ? event.target.closest("[data-chat-id]") : null;
-  if (button) {
-    selectChat(button.getAttribute("data-chat-id"));
-  }
-});
-
-document.querySelectorAll("#warnSegmented .segment-btn").forEach(function(btn) {
-  btn.addEventListener("click", function() {
-    selectedWarn = Number(btn.getAttribute("data-warn"));
-
-    document.querySelectorAll("#warnSegmented .segment-btn").forEach(function(other) {
-      other.classList.remove("selected");
-    });
-
-    btn.classList.add("selected");
-  });
-});
-
-byId("saveSettingsButton").addEventListener("click", function() {
-  if (!selectedChatId) return;
-
-  var pairs = [];
-
-  FILTERS.forEach(function(filter) {
-    var input = byId("filter-" + filter[0]);
-    pairs.push(filter[0] + "=" + (input && input.checked ? "1" : "0"));
-  });
-
-  pairs.push("warn=" + selectedWarn);
-  pairs.push("long_limit=" + byId("longLimitInput").value);
-
-  sendData("SETALL|" + selectedChatId + "|" + pairs.join(","));
-});
-
-byId("addTriggerButton").addEventListener("click", function() {
-  if (!selectedChatId) return;
-
-  var word = byId("triggerWordInput").value.trim();
-  var answer = byId("triggerAnswerInput").value.trim();
-
-  if (!word) {
-    alert("Укажи слово триггера.");
-    return;
-  }
-
-  if (!answer) {
-    alert("Укажи ответ триггера.");
-    return;
-  }
-
-  sendData(
-    "TRIGADD|" + selectedChatId + "|" +
-    encodeURIComponent(word) + "|" +
-    encodeURIComponent(answer)
-  );
-});
-
-byId("triggersList").addEventListener("click", function(event) {
-  var button = event.target.closest
-    ? event.target.closest("[data-delete-trigger]")
-    : null;
-
-  if (!button || !selectedChatId || button.disabled) return;
-
-  sendData(
-    "TRIGDEL|" + selectedChatId + "|" +
-    encodeURIComponent(button.getAttribute("data-delete-trigger"))
-  );
-});
-
-renderProfileHead();
-renderPlus();
-renderFarm();
-renderBalance();
-renderQuests();
-renderCommands("");
-renderFilters();
-renderChatList();
+renderProfile();renderCommands();renderChats();
+var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),W=0,H=0,flakes=[];
+function rs(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+window.addEventListener('resize',rs);rs();
+for(var i=0;i<90;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.6,s:Math.random()*0.7+0.3,w:Math.random()*0.8});
+(function loop(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.85)';for(var j=0;j<flakes.length;j++){var f=flakes[j];f.y+=f.s;f.x+=Math.sin(f.y*0.01)*f.w*0.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();}requestAnimationFrame(loop);})();
 </script>
 </body>
 </html>
