@@ -10,7 +10,7 @@
 html,body{margin:0;padding:0;background:#05070d;color:#eef2ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 .bg-photo{position:fixed;inset:0;z-index:0;background:url('bg.jpg') center/cover no-repeat,url('https://t.me/i/userpic/320/Rockomnadzor_moderator_bot.jpg') center/cover no-repeat;opacity:.17}
 .bg-shade{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% -10%,rgba(59,110,246,.35),transparent 60%),linear-gradient(rgba(3,5,10,.80),rgba(3,5,10,.95))}
-#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+#snow{position:fixed;inset:0;z-index:10;pointer-events:none}
 #app{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:14px 14px 96px}
 header{text-align:center;padding:8px 0 2px}
 header h1{margin:0;font-size:22px}
@@ -24,7 +24,7 @@ header p{margin:4px 0 0;color:#9fb0d0;font-size:13px}
 .muted{color:#9fb0d0;font-size:13px}
 .profiletop{display:flex;gap:12px;align-items:center}
 #av{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25);background:#1b2742}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;font-weight:600;color:#fff;background:#2f6fed;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;font-weight:600;color:#fff;background:#2f6fed;cursor:pointer;text-align:center;text-decoration:none}
 .btn.gold{background:#8a6d1d}
 .btn.green{background:#1f8a4c}
 .btn:disabled{opacity:.5;cursor:default}
@@ -49,7 +49,7 @@ label{display:block;margin-top:10px;font-size:13px;color:#c4d2f2}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;background:rgba(8,12,22,.94);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
 .tabbtn{flex:1;border:0;background:transparent;color:#9fb0d0;padding:13px 4px 15px;font-size:14px;font-weight:600;cursor:pointer}
 .tabbtn.on{color:#fff;background:rgba(47,111,237,.22)}
-#toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(20px);z-index:5;background:#101a30;border:1px solid rgba(255,255,255,.18);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(20px);z-index:20;background:#101a30;border:1px solid rgba(255,255,255,.18);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .dd{position:relative;margin:6px 0 12px}
 .ddbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#eef2ff;padding:12px 14px;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
@@ -61,13 +61,15 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;background:rgb
 .dditem:last-child{border-bottom:0}
 .dditem.on{background:rgba(47,111,237,.28)}
 .dditem small{color:#9fb0d0;font-size:12px}
-#login{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,111,237,.35),rgba(3,6,12,.92) 60%)}
-#login.show{display:flex}
-.lgcard{width:100%;max-width:360px;background:rgba(14,20,36,.92);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.lgicon{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg,#2f6fed,#1f8a4c);box-shadow:0 6px 20px rgba(47,111,237,.45)}
-.lgcard h2{margin:0;font-size:21px}
-.lgcard p{margin:6px 0 14px}
-.lgnote{margin-top:12px;font-size:12px;color:#8ea1c2;line-height:1.4}
+#tgonly{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,111,237,.38),rgba(3,6,12,.92) 62%)}
+#tgonly.show{display:flex}
+.tgcard{width:100%;max-width:380px;background:rgba(14,20,36,.92);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px 18px 18px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.tgicon{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(135deg,#2f6fed,#1f8a4c);box-shadow:0 6px 22px rgba(47,111,237,.5)}
+.tgcard h2{margin:0;font-size:21px;line-height:1.3}
+.tgcard .sub{margin:8px 0 16px;color:#9fb0d0;font-size:13px;line-height:1.45}
+.step{display:flex;gap:10px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.4}
+.step b{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#2f6fed;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.step code{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:1px 6px;color:#bcd2ff;font-size:13px}
 </style>
 </head>
 <body>
@@ -125,14 +127,17 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;background:rgb
 <button class='tabbtn' data-pg='pg-chats'>⚙️ Управление</button>
 </nav>
 <div id='toast'></div>
-<div id='login'>
-<div class='lgcard'>
-<div class='lgicon'>🛡</div>
-<h2>Роскомнадзор</h2>
-<p class='muted' id='lghint'>Введи свой юзернейм, чтобы подтянуть профиль</p>
-<input id='lgin' placeholder='@юзернейм' autocapitalize='off' autocomplete='off'>
-<button class='btn' id='lgbtn'>Войти</button>
-<p class='lgnote'>Аватар и профиль подтянутся сразу. Баланс, РКН+, квесты и чаты открываются в Telegram — нажми кнопку после /миниапп в личке с ботом.</p>
+<div id='tgonly'>
+<div class='tgcard'>
+<div class='tgicon'>🛡</div>
+<h2>Миниапп доступен<br>только в Telegram</h2>
+<p class='sub'>Здесь в браузере не загружаются профиль, баланс, ферма, квесты и чаты — они лежат в боте и приходят только из Telegram.</p>
+<div class='step'><b>1</b><span>Открой бота <a href='https://t.me/Rockomnadzor_moderator_bot' style='color:#bcd2ff'>@Rockomnadzor_moderator_bot</a> в Telegram</span></div>
+<div class='step'><b>2</b><span>Отправь команду <code>/миниапп</code> боту в личке</span></div>
+<div class='step'><b>3</b><span>Нажми кнопку «📱 Открыть Mini App» в ответе бота</span></div>
+<div class='step'><b>4</b><span>Откроется это же приложение, но уже с твоим профилем, аватаркой, подпиской, токенами, заданиями и чатами</span></div>
+<a class='btn' href='https://t.me/Rockomnadzor_moderator_bot'>Открыть бота в Telegram</a>
+<button id='copycmd' class='btn gold'>Скопировать /миниапп</button>
 </div>
 </div>
 <script>
@@ -142,20 +147,17 @@ function send(d){try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.sendDa
 function copyText(t){function done(){toast('Скопировано: '+t);}function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast(t);}ta.remove();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}}
 function loadData(){try{var p=new URLSearchParams(location.search);var d=p.get('d');if(!d)return null;d=d.split('-').join('+').split('_').join('/');while(d.length%4)d+='=';var bin=atob(d);var bytes=Uint8Array.from(bin,function(c){return c.charCodeAt(0);});return JSON.parse(new TextDecoder().decode(bytes));}catch(e){return null;}}
 var DATA=loadData();
-var inTG=false;
-try{inTG=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);}catch(e){}
 function show(id){document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id===id);});document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('on',b.dataset.pg===id);});window.scrollTo(0,0);}
 document.querySelectorAll('.tabbtn').forEach(function(b){b.onclick=function(){show(b.dataset.pg);};});
+document.getElementById('copycmd').onclick=function(){copyText('/миниапп');};
 var QDEF=[['20 сообщений в чате',20],['80 сообщений в чате',80],['Собрать ферму',1],['Ночной дозор: 5 ночью',5]];
 var farmEnd=0,farmAmt=20;
 function farmLabel(){var rem=farmEnd?Math.max(0,Math.round((farmEnd-Date.now())/1000)):0;var btn=document.getElementById('farmbtn');if(rem>0){btn.disabled=true;btn.textContent='🚜 Ферма на кд: '+Math.floor(rem/3600)+'ч '+Math.floor((rem%3600)/60)+'м';}else{btn.disabled=false;btn.textContent='🚜 Собрать ферму +'+farmAmt+' РКН';}}
 function renderProfile(){
 var ql=document.getElementById('qlist');
-if(!DATA){document.getElementById('uname').textContent='Профиль';document.getElementById('uidline').textContent='Данные появятся после входа';document.getElementById('plusbtn').style.display='none';document.getElementById('farmbtn').disabled=true;document.getElementById('givebtn').disabled=true;ql.textContent='Войди по юзернейму, чтобы увидеть профиль.';return;}
+if(!DATA){document.getElementById('uname').textContent='Профиль';document.getElementById('uidline').textContent='Данные появятся в Telegram';document.getElementById('plusbtn').style.display='none';document.getElementById('farmbtn').disabled=true;document.getElementById('givebtn').disabled=true;document.getElementById('balval').textContent='—';ql.innerHTML='<span class=muted>Открой приложение в Telegram кнопкой после /миниапп.</span>';return;}
 var prof=DATA.prof||{};
-var real=(!DATA._web)||DATA._gotdata;
-var nm=DATA.fn||DATA.un||DATA.uid||'Гость';
-document.getElementById('uname').textContent=nm;
+document.getElementById('uname').textContent=DATA.fn||DATA.un||DATA.uid;
 document.getElementById('uidline').textContent='ID: '+(DATA.uid||'—')+(DATA.un?' • @'+DATA.un:'');
 var av=document.getElementById('av');
 av.onerror=function(){av.style.opacity='0';};
@@ -163,19 +165,22 @@ if(DATA.un){av.src='https://t.me/i/userpic/320/'+encodeURIComponent(DATA.un)+'.j
 var now=Math.floor(Date.now()/1000);
 var plusBtn=document.getElementById('plusbtn'),plusLine=document.getElementById('plusline');
 if(prof.pu&&prof.pu>now){plusLine.textContent='⭐ РКН+ активна до '+new Date(prof.pu*1000).toLocaleDateString('ru-RU');plusBtn.style.display='none';}
-else if(real){plusLine.textContent='РКН+ не подключена';plusBtn.style.display='block';plusBtn.disabled=false;plusBtn.onclick=function(){send('BUYPLUS');};}
-else{plusLine.textContent='⭐ РКН+ — открой в Telegram';plusBtn.style.display='none';}
-document.getElementById('balval').textContent=real?String(prof.bal||0):'—';
-var fb=document.getElementById('farmbtn');
+else{plusLine.textContent='РКН+ не подключена';plusBtn.style.display='block';plusBtn.disabled=false;plusBtn.onclick=function(){send('BUYPLUS');};}
+document.getElementById('balval').textContent=String(prof.bal||0);
 farmAmt=prof.fa||20;
-if(real){var rem0=0;if(prof.fl&&DATA.ts)rem0=Math.max(0,(DATA.ts+prof.fl)-now);else if(prof.fl)rem0=prof.fl;farmEnd=rem0>0?Date.now()+rem0*1000:0;farmLabel();fb.disabled=false;fb.onclick=function(){if(!farmEnd)send('FARM|'+(prof.fc||DATA.uid));};}
-else{farmEnd=0;fb.disabled=true;fb.textContent='🚜 Ферма — открой в Telegram';}
+var rem0=0;if(prof.fl&&DATA.ts)rem0=Math.max(0,(DATA.ts+prof.fl)-now);else if(prof.fl)rem0=prof.fl;
+farmEnd=rem0>0?Date.now()+rem0*1000:0;
+farmLabel();
+var fb=document.getElementById('farmbtn');
+fb.disabled=false;
+fb.onclick=function(){if(!farmEnd)send('FARM|'+(prof.fc||DATA.uid));};
+setInterval(farmLabel,20000);
 ql.innerHTML='';
-if(!real){ql.innerHTML='<span class="muted">Квесты, баланс, подписка и чаты доступны в Telegram. В браузере — аватар и профиль.</span>';}
-else{var qs=prof.q||[];QDEF.forEach(function(qd,i){var en=qs[i]||[0,qd[1],0];var val=en[0]||0,lim=en[1]||qd[1],done=en[2];var row=document.createElement('div');row.className='qrow';var s=document.createElement('span');s.textContent=qd[0]+': '+(done?'выполнено ✓':val+'/'+lim);row.appendChild(s);var bar=document.createElement('div');bar.className='pbar';var fill=document.createElement('i');fill.style.width=(done?100:Math.min(100,Math.round(val*100/Math.max(1,lim))))+'%';bar.appendChild(fill);row.appendChild(bar);ql.appendChild(row);});}
+var qs=prof.q||[];
+QDEF.forEach(function(qd,i){var en=qs[i]||[0,qd[1],0];var val=en[0]||0,lim=en[1]||qd[1],done=en[2];var row=document.createElement('div');row.className='qrow';var s=document.createElement('span');s.textContent=qd[0]+': '+(done?'выполнено ✓':val+'/'+lim);row.appendChild(s);var bar=document.createElement('div');bar.className='pbar';var fill=document.createElement('i');fill.style.width=(done?100:Math.min(100,Math.round(val*100/Math.max(1,lim))))+'%';bar.appendChild(fill);row.appendChild(bar);ql.appendChild(row);});
 var gb=document.getElementById('givebtn');
-if(!real){gb.disabled=true;gb.onclick=null;}
-else{gb.disabled=false;gb.onclick=function(){var to=document.getElementById('toin').value.trim();var amt=parseInt(document.getElementById('amtin').value,10);if(!to){toast('Укажи кому отправить');return;}if(!amt||amt<=0){toast('Укажи сумму больше 0');return;}send('GIVE|'+encodeURIComponent(to)+'|'+amt);};}
+gb.disabled=false;
+gb.onclick=function(){var to=document.getElementById('toin').value.trim();var amt=parseInt(document.getElementById('amtin').value,10);if(!to){toast('Укажи кому отправить');return;}if(!amt||amt<=0){toast('Укажи сумму больше 0');return;}send('GIVE|'+encodeURIComponent(to)+'|'+amt);};
 }
 var CMDS=[
 ['🛡 Модерация',[['/бан','/бан','Забанить (реплаем, @ или ID)'],['/разбан','/разбан','Разбанить'],['/кик','/кик','Кикнуть'],['/мут 10м','/мут 10м','Замутить: 10м / 1ч / 1д'],['/размут','/размут','Размутить'],['/варн','/варн','Выдать варн (3 = бан)'],['/варны','/варны','Список варнов юзера'],['/снятьварн','/снятьварн','Снять варн'],['/ранг','/ранг','Ранг юзера'],['/повысить 3','/повысить 3','Выдать ранг 1-6'],['/понизить','/понизить','Понизить ранг'],['/банлист','/банлист','Список забаненных'],['/чистка 100','/чистка 100','Удалить 1-1000 сообщений'],['/закреп','/закреп','Закрепить сообщение'],['/откреп','/откреп','Открепить'],['/закрыть','/закрыть','Закрыть чат'],['/открыть','/открыть','Открыть чат'],['/правила','/правила','Показать правила чата'],['/приветствие','/приветствие','Своё приветствие с фото или видео'],['+приветствие текст','+приветствие ','Быстро задать приветствие текстом'],['-приветствие','-приветствие','Сбросить приветствие'],['/удалить','/удалить','Удаляет сообщение юзера (реплай)'],['/голосование бан','/голосование бан','Голосование за наказание (реплай)'],['/репорт','/репорт','Жалоба админам (реплай)'],['/созвать всех','/созвать всех','Тегнуть всех в чате'],['/топ','/топ','Топ по сообщениям'],['/скажи текст','/скажи ','Бот повторит твои слова'],['/триггер слово текст','/триггер ','Добавить триггер: слово, мут, бан, варн или кик'],['/триггеры','/триггеры','Список триггеров чата'],['+триггер слово текст','+триггер ','Быстро добавить триггер'],['-триггер слово','-триггер ','Быстро удалить триггер'],['/капча+','/капча+','Расширенная капча, только РКН+'],['/настройки','/настройки','Фильтры: ссылки, @, пересылки, мат, капс, флуд, привет, капча'],['+системные','+системные','Автоудаление системных сообщений вкл'],['-системные','-системные','Автоудаление системных сообщений выкл'],['/язык','/язык','Сменить язык']]],
@@ -199,7 +204,7 @@ document.getElementById('llin').value=c.ll||800;
 document.getElementById('savebtn').onclick=function(){var pairs=[];document.querySelectorAll('#filtbox input').forEach(function(inp){pairs.push(inp.dataset.key+'='+(inp.checked?'1':'0'));});pairs.push('warn='+document.getElementById('warnsel').value);pairs.push('long_limit='+(document.getElementById('llin').value||800));send('SETALL|'+c.i+'|'+pairs.join(','));};
 var tl=document.getElementById('triglist');tl.innerHTML='';
 (c.tg||[]).forEach(function(e){var row=document.createElement('div');row.className='srow';var s=document.createElement('span');s.textContent=e[0]+' → '+e[1];var b=document.createElement('button');b.className='delbtn';b.textContent='Удалить';b.onclick=function(){send('TRIGDEL|'+c.i+'|'+encodeURIComponent(e[0]));};row.appendChild(s);row.appendChild(b);tl.appendChild(row);});
-if(!(c.tg||[]).length){tl.innerHTML='<span class="muted">В чате пока нет триггеров.</span>';}
+if(!(c.tg||[]).length){tl.innerHTML='<span class=muted>В чате пока нет триггеров.</span>';}
 document.getElementById('addtrig').onclick=function(){var w=document.getElementById('twin').value.trim().toLowerCase();var a=document.getElementById('tain').value.trim();if(!w||!a){toast('Заполни слово и ответ');return;}send('TRIGADD|'+c.i+'|'+encodeURIComponent(w)+'|'+encodeURIComponent(a));};
 }
 function renderChats(){
@@ -213,29 +218,9 @@ CH.forEach(function(c,i){var it=document.createElement('div');it.className='ddit
 btn.querySelector('span').textContent=CH[0].t||('Чат '+CH[0].i);
 drawChat(0);
 }
-document.addEventListener('click',function(e){var dd=document.getElementById('chatdd');if(!dd.contains(e.target))dd.classList.remove('open');});
-function renderAll(){renderProfile();renderCommands();renderChats();}
-function loadPublicData(un){
-fetch('data.json?x='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){var u=(j.users&&j.users[un])||(j[un]);if(u){DATA.uid=u.uid||DATA.uid;DATA.fn=u.fn||DATA.fn;DATA.prof=u.prof||{};DATA.chats=u.chats||[];DATA.ts=u.ts||Math.floor(Date.now()/1000);DATA._gotdata=true;renderProfile();renderChats();}}).catch(function(){});
-}
-function webLogin(){
-var v=document.getElementById('lgin').value.trim().replace(/^@/,'').toLowerCase();
-if(!v||v.length<3){toast('Введи юзернейм Telegram (от 3 символов)');return;}
-DATA={uid:'',un:v,fn:'',prof:{},chats:[],_web:true,_gotdata:false};
-document.getElementById('login').classList.remove('show');
-renderAll();show('pg-profile');
-loadPublicData(v);
-}
-document.getElementById('lgbtn').onclick=webLogin;
-document.getElementById('lgin').addEventListener('keydown',function(e){if(e.key==='Enter')webLogin();});
-if(!DATA){
-if(inTG){document.getElementById('lghint').textContent='Открой приложение кнопкой после /миниапп в личке с ботом — тогда придут твои данные';}
-document.getElementById('login').classList.add('show');
-renderAll();
-}else{
-renderAll();
-}
-renderCommands();
+document.addEventListener('click',function(e){var dd=document.getElementById('chatdd');if(dd&&!dd.contains(e.target))dd.classList.remove('open');});
+renderProfile();renderCommands();renderChats();
+if(!DATA){document.getElementById('tgonly').classList.add('show');document.querySelector('nav').style.display='none';}
 var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),W=0,H=0,flakes=[];
 function rs(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
 window.addEventListener('resize',rs);rs();
